@@ -1,0 +1,2292 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pão Quente Padaria | Pão quentinho todos os dias! - Pindamonhangaba</title>
+  <meta name="description" content="Pão Quente Padaria em Pindamonhangaba - SP. Pão quentinho todos os dias, café da manhã, lanches, burguers, salgados, doces e bolos sob encomenda no Alto do Cardoso." />
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              burgundy: '#7D181E',
+              burgundyDark: '#5B1014',
+              burgundyLight: '#9A2229',
+              gold: '#E5A93B',
+              goldLight: '#F4C462',
+              cream: '#FDF8F2',
+              creamDark: '#F5ECE0',
+              brown: '#2A1810',
+              brownMuted: '#5C453B'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            'warm': '0 10px 30px -5px rgba(42, 24, 16, 0.08)',
+            'warm-lg': '0 20px 40px -10px rgba(91, 16, 20, 0.16)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Styles for Scrollbars & Subtle Textures -->
+  <style>
+    body {
+      background-color: #FDF8F2;
+      color: #2A1810;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-display {
+      font-family: 'Playfair Display', serif;
+    }
+    /* Custom scrollbar for horizontal category pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .hero-pattern {
+      background-color: #5B1014;
+      background-image: radial-gradient(circle at 18% 22%, rgba(229, 169, 59, 0.18) 0%, transparent 45%),
+                        radial-gradient(circle at 85% 75%, rgba(154, 34, 41, 0.65) 0%, transparent 55%);
+    }
+    @keyframes logoFloatIn {
+      0% {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .logo-entrance {
+      animation: logoFloatIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-gold selection:text-brand-brown overflow-x-hidden">
+
+  <!-- =========================================================
+       TOAST NOTIFICATION (MENSAGENS DO SISTEMA - SEM ALERT())
+  ========================================================= -->
+  <div id="toast-container" class="fixed bottom-24 right-4 sm:right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- =========================================================
+       1. HEADER / NAVBAR FIXA (PROPORÇÃO COMPACTA ORIGINAL)
+  ========================================================= -->
+  <header class="sticky top-0 z-40 bg-brand-cream/95 backdrop-blur-md border-b border-brand-gold/30 shadow-warm transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo Discreta e Equilibrada + Título -->
+        <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+          <div class="relative flex items-center">
+            <img 
+              src="logo.png" 
+              alt="Logo Pão Quente Padaria" 
+              class="h-11 sm:h-12 w-auto object-contain rounded-xl transition-transform duration-300 group-hover:scale-105"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <!-- Fallback Estilizado SVG -->
+            <div class="hidden flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 bg-brand-burgundy rounded-xl border border-brand-gold shadow-sm">
+              <svg class="w-7 h-7 text-brand-goldLight shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 38C12 27 21 20 32 20C43 20 52 27 52 38C52 42.4183 48.4183 46 44 46H20C15.5817 46 12 42.4183 12 38Z" fill="currentColor"/>
+                <path d="M23 25C24.5 29 24.5 33 23 36M32 23C33.5 28 33.5 32 32 36M41 25C42.5 29 42.5 33 41 36" stroke="#5B1014" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M10 18C13 21 15 24 16 28M54 18C51 21 49 24 48 28" stroke="#F4C462" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="9" cy="15" r="2" fill="#F4C462"/>
+                <circle cx="55" cy="15" r="2" fill="#F4C462"/>
+              </svg>
+            </div>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-display font-extrabold text-brand-burgundy text-lg sm:text-xl tracking-tight group-hover:text-brand-burgundyDark transition-colors">Pão Quente</span>
+            <span class="block text-[10px] font-extrabold uppercase tracking-[0.25em] text-brand-brownMuted">Padaria</span>
+          </div>
+        </a>
+
+        <!-- Links de Navegação Desktop -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-brand-brown">
+          <a href="#inicio" class="hover:text-brand-burgundy transition-colors py-2">Início</a>
+          <a href="#mais-pedidos" class="hover:text-brand-burgundy transition-colors py-2">Mais Pedidos</a>
+          <a href="#cardapio" class="hover:text-brand-burgundy transition-colors py-2">Cardápio</a>
+          <a href="#bolos" class="hover:text-brand-burgundy transition-colors py-2">Bolos</a>
+          <a href="#avaliacoes" class="hover:text-brand-burgundy transition-colors py-2">Avaliações</a>
+          <a href="#localizacao" class="hover:text-brand-burgundy transition-colors py-2">Localização</a>
+        </nav>
+
+        <!-- Botão Pedir Agora + Ícone da Sacola -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <a 
+            href="#cardapio" 
+            class="hidden sm:inline-flex items-center gap-1.5 bg-brand-gold hover:bg-brand-goldLight text-brand-brown text-xs sm:text-sm font-extrabold px-4 py-2.5 rounded-xl shadow-sm transition-all active:scale-95"
+          >
+            <span>Pedir Agora</span>
+          </a>
+
+          <!-- Botão Sacola de Pedidos -->
+          <button 
+            onclick="toggleCartDrawer()" 
+            class="relative inline-flex items-center gap-2 bg-brand-burgundy hover:bg-brand-burgundyDark text-white text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl shadow-sm transition-all active:scale-95"
+            aria-label="Abrir Sacola de Pedidos"
+          >
+            <svg class="w-4 h-4 text-brand-goldLight" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span class="hidden sm:inline">Sacola</span>
+            <span id="header-cart-badge" class="bg-brand-gold text-brand-brown text-xs font-extrabold px-1.5 py-0.5 rounded-full min-w-[20px] text-center">0</span>
+          </button>
+
+          <!-- Botão Menu Mobile -->
+          <button 
+            id="mobile-menu-btn" 
+            onclick="toggleMobileMenu()" 
+            class="lg:hidden p-2 rounded-xl text-brand-brown hover:bg-brand-creamDark focus:outline-none"
+            aria-label="Abrir menu de navegação"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-brand-cream border-t border-brand-gold/30 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+      <a href="#inicio" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-brand-brown hover:bg-brand-creamDark">Início</a>
+      <a href="#mais-pedidos" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-brand-brown hover:bg-brand-creamDark">Mais Pedidos</a>
+      <a href="#cardapio" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-brand-brown hover:bg-brand-creamDark">Cardápio Completo</a>
+      <a href="#bolos" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-brand-brown hover:bg-brand-creamDark">Bolos Sob Encomenda</a>
+      <a href="#avaliacoes" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-brand-brown hover:bg-brand-creamDark">Avaliações (4,6 ★)</a>
+      <a href="#localizacao" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-brand-brown hover:bg-brand-creamDark">Localização & Horários</a>
+      <div class="pt-2 flex gap-2">
+        <a href="https://www.ifood.com.br/delivery/pindamonhangaba-sp/padaria-pao-quente-cardoso/6343e924-4b4e-421a-bc7c-eb840d079d50?UTM_Medium=share" target="_blank" rel="noopener noreferrer" class="flex-1 text-center bg-[#EA1D2C] text-white font-bold py-2.5 rounded-xl text-sm">Pedir no iFood</a>
+        <a href="https://wa.me/5512991554478" target="_blank" rel="noopener noreferrer" class="flex-1 text-center bg-[#1E8E3E] text-white font-bold py-2.5 rounded-xl text-sm">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. HERO SECTION COM BRASÃO/LOGO DE GRANDE IMPACTO
+  ========================================================= -->
+  <section id="inicio" class="hero-pattern relative text-white overflow-hidden">
+    <!-- Decoração Sutil -->
+    <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23F4C462\' fill-opacity=\'0.6\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Conteúdo Principal Esquerda com Medalhão da Logo -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          
+          <!-- Emblema / Medalhão Centralizado da Marca em Grande Destaque -->
+          <div class="logo-entrance flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-5 sm:gap-6">
+            <div class="relative group shrink-0">
+              <!-- Glow Dourado Quente ao redor da Logo -->
+              <div class="absolute -inset-2 bg-gradient-to-tr from-brand-gold via-brand-goldLight to-brand-gold rounded-full blur-md opacity-45 group-hover:opacity-70 transition-opacity duration-500"></div>
+              
+              <!-- Moldura Dupla Dourada de Grande Impacto -->
+              <div class="relative w-44 h-44 md:w-56 md:h-56 rounded-full bg-brand-burgundy p-2.5 border-4 border-brand-gold shadow-[0_20px_50px_rgba(0,0,0,0.45)] flex items-center justify-center overflow-hidden">
+                <div class="w-full h-full rounded-full border-2 border-brand-goldLight/60 flex items-center justify-center bg-brand-burgundyDark/40 p-2 overflow-hidden">
+                  <img 
+                    src="logo.png" 
+                    alt="Emblema Oficial Pão Quente Padaria" 
+                    class="w-full h-full object-contain rounded-full transition-transform duration-500 group-hover:scale-105"
+                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                  />
+                  <!-- Fallback SVG Brasão Oficial de Grande Impacto -->
+                  <div class="hidden flex flex-col items-center justify-center text-center px-3 py-2 w-full h-full bg-brand-burgundy rounded-full">
+                    <svg class="w-16 h-16 md:w-20 md:h-20 text-brand-goldLight mb-1" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12 38C12 27 21 20 32 20C43 20 52 27 52 38C52 42.4183 48.4183 46 44 46H20C15.5817 46 12 42.4183 12 38Z" fill="currentColor"/>
+                      <path d="M23 25C24.5 29 24.5 33 23 36M32 23C33.5 28 33.5 32 32 36M41 25C42.5 29 42.5 33 41 36" stroke="#5B1014" stroke-width="2.5" stroke-linecap="round"/>
+                      <path d="M10 18C13 21 15 24 16 28M54 18C51 21 49 24 48 28" stroke="#F4C462" stroke-width="2.4" stroke-linecap="round"/>
+                      <circle cx="9" cy="15" r="2.2" fill="#F4C462"/>
+                      <circle cx="55" cy="15" r="2.2" fill="#F4C462"/>
+                    </svg>
+                    <span class="font-display font-extrabold text-brand-cream text-xl md:text-2xl leading-none tracking-wide">Pão Quente</span>
+                    <span class="mt-1.5 text-[10px] md:text-xs font-extrabold uppercase tracking-[0.28em] text-brand-goldLight border-t border-brand-gold/50 pt-1 px-3">Padaria</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Selo Google & Identificação ao lado do Medalhão em telas maiores -->
+            <div class="space-y-3 flex flex-col items-center sm:items-start">
+              <div class="inline-flex flex-wrap items-center justify-center sm:justify-start gap-2 bg-brand-burgundyDark/90 border border-brand-gold/50 px-4 py-2 rounded-full shadow-md">
+                <div class="flex items-center text-brand-goldLight text-sm">
+                  <span>★★★★★</span>
+                </div>
+                <span class="text-xs sm:text-sm font-bold text-white">4,6 estrelas</span>
+                <span class="text-xs text-brand-cream/85">• 1.002 avaliações</span>
+              </div>
+              <p class="text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-brand-goldLight">
+                Tradição em Pindamonhangaba
+              </p>
+              <p class="text-xs text-brand-cream/80 max-w-xs text-center sm:text-left">
+                R. São Bento do Sapucaí, 408 • Alto do Cardoso
+              </p>
+            </div>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12] text-white">
+            Pão quentinho <span class="text-brand-goldLight italic">todos os dias!</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-brand-cream/90 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            A tradição e o sabor acolhedor no coração do <strong>Alto do Cardoso, em Pindamonhangaba</strong>. Do pão francês crocante logo cedo aos cafés especiais, lanches na chapa, burguers artesanais e bolos sob encomenda.
+          </p>
+
+          <!-- Botões Principais -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+            <a 
+              href="#cardapio" 
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-gold hover:bg-brand-goldLight text-brand-brown font-extrabold px-7 py-4 rounded-2xl shadow-warm-lg transition-all transform hover:-translate-y-0.5"
+            >
+              <span>Ver Cardápio Completo</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </a>
+
+            <a 
+              href="https://www.ifood.com.br/delivery/pindamonhangaba-sp/padaria-pao-quente-cardoso/6343e924-4b4e-421a-bc7c-eb840d079d50?UTM_Medium=share" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#EA1D2C] hover:bg-[#d11725] text-white font-bold px-6 py-4 rounded-2xl shadow-md transition-all transform hover:-translate-y-0.5"
+            >
+              <span>Pedir no iFood</span>
+            </a>
+
+            <a 
+              href="https://wa.me/5512991554478?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20P%C3%A3o%20Quente%20Padaria." 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold px-6 py-4 rounded-2xl backdrop-blur-sm transition-all"
+            >
+              <span>Falar no WhatsApp</span>
+            </a>
+          </div>
+
+          <!-- Destaques Rápidos de Serviço -->
+          <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-brand-cream/85 font-medium">
+            <span class="flex items-center gap-1.5"><span class="text-brand-goldLight">✓</span> Refeição no local</span>
+            <span class="flex items-center gap-1.5"><span class="text-brand-goldLight">✓</span> Para viagem</span>
+            <span class="flex items-center gap-1.5"><span class="text-brand-goldLight">✓</span> Entrega rápida</span>
+          </div>
+        </div>
+
+        <!-- Card Destaque Direita -->
+        <div class="lg:col-span-5">
+          <div class="bg-brand-cream text-brand-brown rounded-3xl p-6 sm:p-8 shadow-warm-lg border-2 border-brand-gold/50 relative">
+            <div class="absolute -top-4 right-6 bg-brand-gold text-brand-brown text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow">
+              Fornadas a toda hora
+            </div>
+
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-brand-burgundy/10 flex items-center justify-center text-2xl">
+                🥐
+              </div>
+              <div>
+                <h2 class="font-display font-bold text-xl text-brand-burgundy">Combos Especiais do Dia</h2>
+                <p class="text-xs text-brand-brownMuted">Economia e sabor para qualquer hora</p>
+              </div>
+            </div>
+
+            <div class="space-y-3.5">
+              <!-- Mini item 1 -->
+              <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white border border-brand-gold/25 hover:border-brand-gold transition-colors">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-brand-burgundy bg-brand-burgundy/10 px-2 py-0.5 rounded-md">Combo 4</span>
+                  <h3 class="font-bold text-sm mt-1">Pão de Queijo + Café Puro</h3>
+                  <p class="text-xs text-brand-brownMuted">Pão de queijo grande quentinho</p>
+                </div>
+                <div class="text-right shrink-0 ml-3">
+                  <span class="block font-display font-extrabold text-lg text-brand-burgundy">R$ 9,99</span>
+                  <button onclick="addToCart('Combo 4 - Pão de Queijo + Café puro', 9.99)" class="mt-1 text-xs font-bold bg-brand-burgundy text-white px-2.5 py-1 rounded-lg hover:bg-brand-burgundyDark transition-colors">+ Pedir</button>
+                </div>
+              </div>
+
+              <!-- Mini item 2 -->
+              <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white border border-brand-gold/25 hover:border-brand-gold transition-colors">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-brand-burgundy bg-brand-burgundy/10 px-2 py-0.5 rounded-md">Combo 3</span>
+                  <h3 class="font-bold text-sm mt-1">Pão c/ Requeijão + Café</h3>
+                  <p class="text-xs text-brand-brownMuted">Simples (R$ 12) ou na Chapa (R$ 14)</p>
+                </div>
+                <div class="text-right shrink-0 ml-3">
+                  <span class="block font-display font-extrabold text-lg text-brand-burgundy">R$ 12 / 14</span>
+                  <button onclick="addToCart('Combo 3 - Pão c/ requeijão na Chapa + Café', 14.00)" class="mt-1 text-xs font-bold bg-brand-burgundy text-white px-2.5 py-1 rounded-lg hover:bg-brand-burgundyDark transition-colors">+ Pedir</button>
+                </div>
+              </div>
+
+              <!-- Mini item 3 -->
+              <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white border border-brand-gold/25 hover:border-brand-gold transition-colors">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-brand-burgundy bg-brand-burgundy/10 px-2 py-0.5 rounded-md">Combo 1</span>
+                  <h3 class="font-bold text-sm mt-1">2 X-Bacon + Coca 600ml</h3>
+                  <p class="text-xs text-brand-brownMuted">Perfeito para compartilhar à noite</p>
+                </div>
+                <div class="text-right shrink-0 ml-3">
+                  <span class="block font-display font-extrabold text-lg text-brand-burgundy">R$ 45,00</span>
+                  <button onclick="addToCart('Combo 1 - 2 X-Bacon + Coca 600ml', 45.00)" class="mt-1 text-xs font-bold bg-brand-burgundy text-white px-2.5 py-1 rounded-lg hover:bg-brand-burgundyDark transition-colors">+ Pedir</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-brand-brown/10 flex items-center justify-between text-xs text-brand-brownMuted">
+              <span>📍 Alto do Cardoso, Pinda</span>
+              <span id="hero-status-pill" class="font-bold text-emerald-700">● Verificando horário...</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. SEÇÃO DESTAQUES / MAIS PEDIDOS
+  ========================================================= -->
+  <section id="mais-pedidos" class="py-16 sm:py-20 bg-brand-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block text-xs font-extrabold uppercase tracking-[0.2em] text-brand-burgundy bg-brand-gold/25 px-3.5 py-1.5 rounded-full mb-3">
+          Campeões de Venda
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-brown">
+          Os Mais Pedidos da Casa
+        </h2>
+        <p class="text-brand-brownMuted mt-3 text-sm sm:text-base">
+          Selecionamos os favoritos dos nossos clientes em Pindamonhangaba. Clique para adicionar diretamente à sua sacola de pedido!
+        </p>
+      </div>
+
+      <!-- Grid de Destaques -->
+      <div id="bestsellers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Renderizado dinamicamente via JS para sincronizar preços e variações -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. CARDÁPIO COMPLETO INTERATIVO
+  ========================================================= -->
+  <section id="cardapio" class="py-16 sm:py-20 bg-brand-creamDark/60 border-y border-brand-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-[0.2em] text-brand-burgundy bg-brand-gold/25 px-3.5 py-1.5 rounded-full mb-3">
+            Feito na hora para você
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-brown">
+            Cardápio Completo
+          </h2>
+          <p class="text-brand-brownMuted mt-2 text-sm sm:text-base">
+            Busque pelo nome ou ingrediente, filtre por categoria e monte seu pedido para enviar pelo WhatsApp.
+          </p>
+        </div>
+
+        <!-- Barra de Busca -->
+        <div class="w-full md:w-96 relative">
+          <input 
+            type="text" 
+            id="menu-search" 
+            oninput="filterMenu()" 
+            placeholder="Buscar item ou ingrediente (ex: bacon, ovo, café)..." 
+            class="w-full pl-11 pr-10 py-3.5 rounded-2xl bg-white border-2 border-brand-gold/40 focus:border-brand-burgundy focus:outline-none text-sm text-brand-brown placeholder-brand-brownMuted/70 shadow-sm transition-colors"
+          />
+          <svg class="w-5 h-5 text-brand-burgundy absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <button 
+            id="clear-search-btn" 
+            onclick="clearSearch()" 
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-brand-brownMuted hover:text-brand-burgundy px-1.5 py-0.5 rounded"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Abas de Filtro por Categoria -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-8" id="category-tabs">
+        <!-- Botões gerados via JS -->
+      </div>
+
+      <!-- Aviso Opcional Omelete / Adicionais -->
+      <div id="category-note" class="hidden mb-6 bg-brand-gold/20 border border-brand-gold rounded-2xl p-4 text-sm text-brand-brown flex items-center gap-3">
+        <span class="text-xl">💡</span>
+        <span id="category-note-text"></span>
+      </div>
+
+      <!-- Contador de Resultados -->
+      <div class="flex items-center justify-between mb-4 text-xs font-semibold text-brand-brownMuted">
+        <span id="menu-results-count">Exibindo todos os itens</span>
+        <span>Preços sujeitos ao cardápio oficial da loja</span>
+      </div>
+
+      <!-- Lista / Grid do Cardápio -->
+      <div id="menu-items-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Itens renderizados via JS -->
+      </div>
+
+      <!-- Estado Vazio de Busca -->
+      <div id="menu-empty-state" class="hidden text-center py-14 bg-white rounded-3xl border border-brand-gold/30">
+        <div class="text-4xl mb-3">🔍</div>
+        <h3 class="font-display font-bold text-xl text-brand-brown">Nenhum item encontrado</h3>
+        <p class="text-sm text-brand-brownMuted mt-1">Tente buscar por outro termo ou limpe os filtros selecionados.</p>
+        <button onclick="resetMenuFilters()" class="mt-4 bg-brand-burgundy text-white font-bold text-sm px-5 py-2.5 rounded-xl hover:bg-brand-burgundyDark transition-colors">
+          Mostrar Todo o Cardápio
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. SEÇÃO BOLOS SOB ENCOMENDA
+  ========================================================= -->
+  <section id="bolos" class="py-16 sm:py-20 bg-brand-cream relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-block text-xs font-extrabold uppercase tracking-[0.2em] text-brand-burgundy bg-brand-gold/25 px-3.5 py-1.5 rounded-full mb-3">
+          Confeitaria Artesanal
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-burgundy">
+          Bolos Sob Encomenda
+        </h2>
+        <p class="font-display italic text-lg sm:text-xl text-brand-brown mt-2">
+          "Torne seus momentos ainda mais especiais!"
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Tabela de Preços e Tamanhos (Esquerda) com Logo em Evidência -->
+        <div class="lg:col-span-7 bg-white rounded-3xl shadow-warm border-2 border-brand-gold/50 overflow-hidden">
+          <div class="bg-brand-burgundy px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 border-b-2 border-brand-gold">
+            <!-- Logo em Destaque no Cartão de Bolos -->
+            <div class="bg-white/95 p-1.5 rounded-2xl border-2 border-brand-gold shadow-md shrink-0">
+              <img 
+                src="logo.png" 
+                alt="Pão Quente Padaria - Bolos Sob Encomenda" 
+                class="h-14 w-auto object-contain rounded-xl"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <!-- Fallback SVG -->
+              <div class="hidden flex items-center gap-2 bg-brand-burgundy px-3 py-1.5 rounded-xl border border-brand-gold">
+                <svg class="w-7 h-7 text-brand-goldLight shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 38C12 27 21 20 32 20C43 20 52 27 52 38C52 42.4183 48.4183 46 44 46H20C15.5817 46 12 42.4183 12 38Z" fill="currentColor"/>
+                  <path d="M23 25C24.5 29 24.5 33 23 36M32 23C33.5 28 33.5 32 32 36M41 25C42.5 29 42.5 33 41 36" stroke="#5B1014" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M10 18C13 21 15 24 16 28M54 18C51 21 49 24 48 28" stroke="#F4C462" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+                <div class="leading-tight text-left">
+                  <span class="block font-display font-bold text-brand-cream text-sm">Pão Quente</span>
+                  <span class="block text-[9px] font-bold uppercase tracking-[0.2em] text-brand-goldLight">Padaria</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="text-center sm:text-right">
+              <h3 class="font-display font-bold text-lg sm:text-xl text-brand-goldLight tracking-wide uppercase">
+                Tabela de Preços e Tamanhos
+              </h3>
+              <p class="text-xs text-brand-cream/85 mt-0.5">Encomendas: (12) 99659-0410</p>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-brand-creamDark text-brand-burgundy text-xs sm:text-sm font-extrabold uppercase border-b border-brand-gold/30">
+                  <th class="py-3.5 px-4 sm:px-6">Tamanho</th>
+                  <th class="py-3.5 px-4">Rendimento</th>
+                  <th class="py-3.5 px-4 text-center">Tradicional</th>
+                  <th class="py-3.5 px-4 sm:px-6 text-center bg-brand-gold/15">Premium</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-brand-gold/20 text-sm sm:text-base">
+                <tr class="hover:bg-brand-cream/60 transition-colors">
+                  <td class="py-4 px-4 sm:px-6 font-display font-bold text-brand-burgundy">Bento Cake</td>
+                  <td class="py-4 px-4 text-brand-brownMuted text-xs sm:text-sm">2 pessoas</td>
+                  <td class="py-4 px-4 text-center font-bold text-brand-brown">R$ 24,90</td>
+                  <td class="py-4 px-4 sm:px-6 text-center font-extrabold text-brand-burgundy bg-brand-gold/10">R$ 24,90</td>
+                </tr>
+                <tr class="hover:bg-brand-cream/60 transition-colors">
+                  <td class="py-4 px-4 sm:px-6 font-display font-bold text-brand-burgundy">MINI</td>
+                  <td class="py-4 px-4 text-brand-brownMuted text-xs sm:text-sm">5 pessoas</td>
+                  <td class="py-4 px-4 text-center font-bold text-brand-brown">R$ 69,90</td>
+                  <td class="py-4 px-4 sm:px-6 text-center font-extrabold text-brand-burgundy bg-brand-gold/10">R$ 79,90</td>
+                </tr>
+                <tr class="hover:bg-brand-cream/60 transition-colors">
+                  <td class="py-4 px-4 sm:px-6 font-display font-bold text-brand-burgundy">P</td>
+                  <td class="py-4 px-4 text-brand-brownMuted text-xs sm:text-sm">10 pessoas</td>
+                  <td class="py-4 px-4 text-center font-bold text-brand-brown">R$ 119,90</td>
+                  <td class="py-4 px-4 sm:px-6 text-center font-extrabold text-brand-burgundy bg-brand-gold/10">R$ 129,90</td>
+                </tr>
+                <tr class="hover:bg-brand-cream/60 transition-colors">
+                  <td class="py-4 px-4 sm:px-6 font-display font-bold text-brand-burgundy">M</td>
+                  <td class="py-4 px-4 text-brand-brownMuted text-xs sm:text-sm">18 pessoas</td>
+                  <td class="py-4 px-4 text-center font-bold text-brand-brown">R$ 169,90</td>
+                  <td class="py-4 px-4 sm:px-6 text-center font-extrabold text-brand-burgundy bg-brand-gold/10">R$ 179,90</td>
+                </tr>
+                <tr class="hover:bg-brand-cream/60 transition-colors">
+                  <td class="py-4 px-4 sm:px-6 font-display font-bold text-brand-burgundy">G</td>
+                  <td class="py-4 px-4 text-brand-brownMuted text-xs sm:text-sm">30 pessoas</td>
+                  <td class="py-4 px-4 text-center font-bold text-brand-brown">R$ 249,90</td>
+                  <td class="py-4 px-4 sm:px-6 text-center font-extrabold text-brand-burgundy bg-brand-gold/10">R$ 259,90</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="bg-brand-creamDark/70 px-6 py-4 space-y-3 border-t border-brand-gold/30">
+            <p class="text-[11px] italic text-brand-brownMuted">* A quantidade de pessoas é apenas uma estimativa.</p>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div class="bg-white p-3.5 rounded-2xl border border-brand-gold/30">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-brand-burgundy block mb-1">Sabores Tradicionais</span>
+                <p class="text-xs sm:text-sm font-semibold text-brand-brown">Doce de Leite • Brigadeiro • Prestígio • Ninho</p>
+              </div>
+              <div class="bg-white p-3.5 rounded-2xl border-2 border-brand-gold">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-brand-burgundy">Sabores Premium</span>
+                  <span class="bg-brand-burgundy text-white text-[10px] font-bold px-2 py-0.5 rounded-full">ESPECIAL</span>
+                </div>
+                <p class="text-xs sm:text-sm font-bold text-brand-brown">Nutella</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Simulador Rápido de Encomenda de Bolo (Direita) -->
+        <div class="lg:col-span-5 bg-brand-burgundy text-white rounded-3xl p-6 sm:p-8 shadow-warm-lg border-2 border-brand-gold">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="text-3xl">🎂</span>
+            <div>
+              <h3 class="font-display font-bold text-2xl text-brand-goldLight">Simulador de Encomenda</h3>
+              <p class="text-xs text-brand-cream/80">Monte seu bolo e envie direto para nossa confeitaria</p>
+            </div>
+          </div>
+
+          <div class="space-y-4 mt-6">
+            <!-- Passo 1: Tamanho -->
+            <div>
+              <label for="cake-size" class="block text-xs font-bold uppercase tracking-wider text-brand-goldLight mb-1.5">
+                1. Escolha o Tamanho
+              </label>
+              <select id="cake-size" onchange="updateCakeSimulator()" class="w-full bg-brand-burgundyDark border border-brand-gold/50 rounded-xl px-4 py-3 text-sm font-semibold text-white focus:outline-none focus:border-brand-gold">
+                <option value="bento">Bento Cake (Serve até 2 pessoas)</option>
+                <option value="mini">MINI (Serve até 5 pessoas)</option>
+                <option value="p" selected>P (Serve até 10 pessoas)</option>
+                <option value="m">M (Serve até 18 pessoas)</option>
+                <option value="g">G (Serve até 30 pessoas)</option>
+              </select>
+            </div>
+
+            <!-- Passo 2: Linha / Sabor -->
+            <div>
+              <label for="cake-flavor" class="block text-xs font-bold uppercase tracking-wider text-brand-goldLight mb-1.5">
+                2. Escolha o Sabor
+              </label>
+              <select id="cake-flavor" onchange="updateCakeSimulator()" class="w-full bg-brand-burgundyDark border border-brand-gold/50 rounded-xl px-4 py-3 text-sm font-semibold text-white focus:outline-none focus:border-brand-gold">
+                <optgroup label="Linha Tradicional">
+                  <option value="tradicional|Doce de Leite">Doce de Leite (Tradicional)</option>
+                  <option value="tradicional|Brigadeiro" selected>Brigadeiro (Tradicional)</option>
+                  <option value="tradicional|Prestígio">Prestígio (Tradicional)</option>
+                  <option value="tradicional|Ninho">Ninho (Tradicional)</option>
+                </optgroup>
+                <optgroup label="Linha Premium Especial">
+                  <option value="premium|Nutella">Nutella (Premium Especial)</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <!-- Passo 3: Data / Observação -->
+            <div>
+              <label for="cake-notes" class="block text-xs font-bold uppercase tracking-wider text-brand-goldLight mb-1.5">
+                3. Data desejada ou frase (opcional)
+              </label>
+              <input 
+                type="text" 
+                id="cake-notes" 
+                placeholder="Ex: Sábado às 16h / Parabéns Ana!" 
+                class="w-full bg-brand-burgundyDark border border-brand-gold/50 rounded-xl px-4 py-3 text-sm text-white placeholder-brand-cream/50 focus:outline-none focus:border-brand-gold"
+              />
+            </div>
+
+            <!-- Resumo de Valor Calculado -->
+            <div class="bg-brand-burgundyDark/90 border border-brand-gold/40 rounded-2xl p-4 flex items-center justify-between">
+              <div>
+                <span class="text-xs text-brand-cream/80 block">Valor Estimado:</span>
+                <span id="cake-summary-label" class="text-xs font-semibold text-brand-goldLight">Tamanho P • Brigadeiro</span>
+              </div>
+              <span id="cake-price-display" class="font-display font-extrabold text-2xl sm:text-3xl text-brand-goldLight">
+                R$ 119,90
+              </span>
+            </div>
+
+            <!-- Botões de Envio WhatsApp -->
+            <div class="space-y-2.5 pt-2">
+              <button 
+                onclick="sendCakeOrder('5512996590410')" 
+                class="w-full bg-[#1E8E3E] hover:bg-[#167030] text-white font-bold py-3.5 px-4 rounded-2xl shadow-md flex items-center justify-center gap-2 transition-all active:scale-95 text-sm"
+              >
+                <span>Encomendar no WhatsApp Bolos</span>
+                <span class="text-xs opacity-90">(12) 99659-0410</span>
+              </button>
+
+              <button 
+                onclick="sendCakeOrder('5512991554478')" 
+                class="w-full bg-brand-gold hover:bg-brand-goldLight text-brand-brown font-extrabold py-3 px-4 rounded-2xl flex items-center justify-center gap-2 transition-all active:scale-95 text-xs sm:text-sm"
+              >
+                <span>Ou pelo WhatsApp Geral (12) 99155-4478</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. SEÇÃO AVALIAÇÕES DOS CLIENTES
+  ========================================================= -->
+  <section id="avaliacoes" class="py-16 sm:py-20 bg-brand-creamDark/60 border-t border-brand-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 mb-12">
+        <div class="text-center md:text-left">
+          <span class="inline-block text-xs font-extrabold uppercase tracking-[0.2em] text-brand-burgundy bg-brand-gold/25 px-3.5 py-1.5 rounded-full mb-3">
+            Quem prova, recomenda
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-brown">
+            O que dizem nossos clientes
+          </h2>
+        </div>
+
+        <!-- Selo Nota Google -->
+        <div class="bg-white px-6 py-4 rounded-3xl shadow-warm border border-brand-gold/40 flex items-center gap-4">
+          <div class="text-center">
+            <span class="font-display font-extrabold text-4xl text-brand-burgundy block leading-none">4,6</span>
+            <span class="text-[11px] font-bold text-brand-brownMuted uppercase">de 5,0</span>
+          </div>
+          <div class="h-10 w-px bg-brand-gold/30"></div>
+          <div>
+            <div class="text-brand-gold text-lg tracking-wider">★★★★★</div>
+            <p class="text-xs font-bold text-brand-brown">Baseado em 1.002 avaliações</p>
+            <p class="text-[11px] text-brand-brownMuted">Avaliações verificadas no Google</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cards de Depoimentos Reais -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Depoimento 1 -->
+        <div class="bg-white p-6 sm:p-7 rounded-3xl shadow-warm border border-brand-gold/25 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="text-brand-gold text-base">★★★★★</div>
+              <span class="text-xs font-semibold text-brand-brownMuted bg-brand-cream px-2.5 py-1 rounded-full">Google Review</span>
+            </div>
+            <p class="text-brand-brown text-sm sm:text-base leading-relaxed italic">
+              "Ótimo atendimento e tbm variedades em pães, bolos, tortas, salgados e doces. Tudo sempre muito caprichado e saboroso!"
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-brand-creamDark flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-brand-burgundy text-brand-goldLight font-bold flex items-center justify-center text-sm">
+              EF
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-brand-brown">Elisa Ferreira</h4>
+              <span class="text-xs text-brand-brownMuted">Local Guide • Cliente Frequente</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Depoimento 2 -->
+        <div class="bg-white p-6 sm:p-7 rounded-3xl shadow-warm border border-brand-gold/25 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="text-brand-gold text-base">★★★★★</div>
+              <span class="text-xs font-semibold text-brand-brownMuted bg-brand-cream px-2.5 py-1 rounded-full">Google Review</span>
+            </div>
+            <p class="text-brand-brown text-sm sm:text-base leading-relaxed italic">
+              "Ótimo lugar para fazer suas compras, tudo fresquinho e bom preço! Ideal tanto para o café da manhã rápido quanto para levar para casa."
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-brand-creamDark flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-brand-gold text-brand-brown font-bold flex items-center justify-center text-sm">
+              CP
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-brand-brown">Cliente Pindamonhangaba</h4>
+              <span class="text-xs text-brand-brownMuted">Avaliação Google</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Depoimento 3 -->
+        <div class="bg-white p-6 sm:p-7 rounded-3xl shadow-warm border border-brand-gold/25 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="text-brand-gold text-base">★★★★★</div>
+              <span class="text-xs font-semibold text-brand-brownMuted bg-brand-cream px-2.5 py-1 rounded-full">Google Review</span>
+            </div>
+            <p class="text-brand-brown text-sm sm:text-base leading-relaxed italic">
+              "O pão francês é leve e bem gostoso, torta de frango deliciosa, as broas delícia. Recomendo muito a Pão Quente!"
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-brand-creamDark flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-brand-burgundyDark text-white font-bold flex items-center justify-center text-sm">
+              AC
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-brand-brown">Morador Alto do Cardoso</h4>
+              <span class="text-xs text-brand-brownMuted">Avaliação Google</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. SEÇÃO LOCALIZAÇÃO, HORÁRIOS E CONTATOS
+  ========================================================= -->
+  <section id="localizacao" class="py-16 sm:py-20 bg-brand-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block text-xs font-extrabold uppercase tracking-[0.2em] text-brand-burgundy bg-brand-gold/25 px-3.5 py-1.5 rounded-full mb-3">
+          Venha nos visitar
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-brown">
+          Localização, Horários & Canais
+        </h2>
+        <p class="text-brand-brownMuted mt-2 text-sm sm:text-base">
+          Estamos prontos para receber você e sua família com aquele cheirinho irresistível de pão assado na hora.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        
+        <!-- Card Informações e Horários (Esquerda) -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 shadow-warm border border-brand-gold/30 flex flex-col justify-between space-y-6">
+          
+          <!-- Status em Tempo Real -->
+          <div>
+            <div class="flex items-center justify-between gap-2 pb-4 border-b border-brand-creamDark">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-brand-brownMuted">Status Agora</span>
+              <span id="live-status-badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-pulse"></span>
+                <span>Verificando horário...</span>
+              </span>
+            </div>
+
+            <!-- Endereço -->
+            <div class="mt-5 flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-2xl bg-brand-burgundy/10 text-brand-burgundy flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <div>
+                <h3 class="font-bold text-base text-brand-brown">Endereço</h3>
+                <p class="text-sm text-brand-brownMuted mt-0.5 leading-relaxed">
+                  R. São Bento do Sapucaí, 408 - Alto do Cardoso<br />
+                  Pindamonhangaba - SP, CEP 12420-190
+                </p>
+                <div class="flex flex-wrap gap-2 mt-2">
+                  <button onclick="copyAddress()" class="text-xs font-bold text-brand-burgundy hover:underline flex items-center gap-1">
+                    📋 Copiar endereço
+                  </button>
+                  <span class="text-brand-brownMuted text-xs">•</span>
+                  <a href="https://www.google.com/maps/search/?api=1&query=R.+S%C3%A3o+Bento+do+Sapuca%C3%AD%2C+408+-+Alto+do+Cardoso%2C+Pindamonhangaba+-+SP%2C+12420-190" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-brand-burgundy hover:underline">
+                    🗺️ Traçar rota no GPS
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Horário de Funcionamento -->
+            <div class="mt-6 flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-2xl bg-brand-gold/25 text-brand-burgundy flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <div class="w-full">
+                <h3 class="font-bold text-base text-brand-brown">Horário de Funcionamento</h3>
+                <ul class="mt-2 space-y-1.5 text-sm">
+                  <li id="schedule-mon-sat" class="flex justify-between py-1 px-2.5 rounded-lg text-brand-brownMuted">
+                    <span>Segunda a Sábado</span>
+                    <span class="font-bold text-brand-brown">06:00 – 21:45</span>
+                  </li>
+                  <li id="schedule-sun" class="flex justify-between py-1 px-2.5 rounded-lg text-brand-brownMuted">
+                    <span>Domingo</span>
+                    <span class="font-bold text-brand-brown">06:00 – 15:00</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Modalidades -->
+            <div class="mt-5 pt-4 border-t border-brand-creamDark flex flex-wrap gap-2">
+              <span class="text-xs font-bold bg-brand-creamDark text-brand-brown px-3 py-1.5 rounded-xl">🍽️ Refeição no local</span>
+              <span class="text-xs font-bold bg-brand-creamDark text-brand-brown px-3 py-1.5 rounded-xl">🛍️ Para viagem</span>
+              <span class="text-xs font-bold bg-brand-creamDark text-brand-brown px-3 py-1.5 rounded-xl">🛵 Entrega</span>
+            </div>
+          </div>
+
+          <!-- Links Rápidos Oficiais -->
+          <div class="space-y-2.5 pt-2">
+            <a href="https://wa.me/5512991554478" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between bg-[#1E8E3E] hover:bg-[#167030] text-white font-bold px-4 py-3 rounded-2xl text-sm transition-colors">
+              <span>WhatsApp Atendimento</span>
+              <span>(12) 99155-4478 →</span>
+            </a>
+            <a href="https://wa.me/5512996590410" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between bg-brand-burgundy hover:bg-brand-burgundyDark text-white font-bold px-4 py-3 rounded-2xl text-sm transition-colors">
+              <span>WhatsApp Encomendas de Bolos</span>
+              <span>(12) 99659-0410 →</span>
+            </a>
+            <div class="grid grid-cols-3 gap-2 pt-1">
+              <a href="https://www.ifood.com.br/delivery/pindamonhangaba-sp/padaria-pao-quente-cardoso/6343e924-4b4e-421a-bc7c-eb840d079d50?UTM_Medium=share" target="_blank" rel="noopener noreferrer" class="text-center bg-[#EA1D2C]/10 hover:bg-[#EA1D2C] text-[#EA1D2C] hover:text-white font-bold py-2.5 rounded-xl text-xs transition-colors">
+                iFood
+              </a>
+              <a href="https://www.instagram.com/paoquentepadaria/" target="_blank" rel="noopener noreferrer" class="text-center bg-brand-burgundy/10 hover:bg-brand-burgundy text-brand-burgundy hover:text-white font-bold py-2.5 rounded-xl text-xs transition-colors">
+                Instagram
+              </a>
+              <a href="https://linktr.ee/paoquentepinda?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAadjza7xREgtgtLM8f3OV8cTMOY2UOsUW4gA_GLbsT1xtagjKzvIPYnEiRv0zQ_aem_7DYCycEE6TATjIEZ3wGYEA" target="_blank" rel="noopener noreferrer" class="text-center bg-brand-gold/25 hover:bg-brand-gold text-brand-brown font-bold py-2.5 rounded-xl text-xs transition-colors">
+                Linktree
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Mapa Google Maps Incorporado (Direita) -->
+        <div class="lg:col-span-7 bg-white rounded-3xl overflow-hidden shadow-warm border border-brand-gold/30 min-h-[380px] sm:min-h-[450px] relative">
+          <iframe 
+            title="Mapa Pão Quente Padaria - R. São Bento do Sapucaí, 408 - Alto do Cardoso, Pindamonhangaba - SP"
+            src="https://maps.google.com/maps?q=R.%20S%C3%A3o%20Bento%20do%20Sapuca%C3%AD%2C%20408%20-%20Alto%20do%20Cardoso%2C%20Pindamonhangaba%20-%20SP%2C%2012420-190&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            class="w-full h-full min-h-[380px] sm:min-h-[450px] border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       8. FOOTER / RODAPÉ COM LOGO EM EVIDÊNCIA
+  ========================================================= -->
+  <footer class="bg-brand-burgundyDark text-brand-cream border-t-4 border-brand-gold">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center text-center md:text-left">
+        
+        <!-- Logo Ampliada e Slogan -->
+        <div class="flex flex-col items-center md:items-start gap-3.5">
+          <div class="bg-white/95 p-2 rounded-2xl border-2 border-brand-gold shadow-lg inline-block">
+            <img 
+              src="logo.png" 
+              alt="Logo Pão Quente Padaria" 
+              class="h-20 w-auto object-contain rounded-xl"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <!-- Fallback SVG Rodapé -->
+            <div class="hidden flex items-center gap-3 bg-brand-burgundy px-4 py-2.5 rounded-xl border-2 border-brand-gold">
+              <svg class="w-10 h-10 text-brand-goldLight shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 38C12 27 21 20 32 20C43 20 52 27 52 38C52 42.4183 48.4183 46 44 46H20C15.5817 46 12 42.4183 12 38Z" fill="currentColor"/>
+                <path d="M23 25C24.5 29 24.5 33 23 36M32 23C33.5 28 33.5 32 32 36M41 25C42.5 29 42.5 33 41 36" stroke="#5B1014" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M10 18C13 21 15 24 16 28M54 18C51 21 49 24 48 28" stroke="#F4C462" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="9" cy="15" r="2" fill="#F4C462"/>
+                <circle cx="55" cy="15" r="2" fill="#F4C462"/>
+              </svg>
+              <div class="leading-tight text-left">
+                <span class="block font-display font-extrabold text-brand-cream text-lg">Pão Quente</span>
+                <span class="block text-[10px] font-bold uppercase tracking-[0.24em] text-brand-goldLight">Padaria</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-sm text-brand-cream/85 max-w-xs">
+            Pão quentinho todos os dias! Tradição, qualidade e carinho no Alto do Cardoso, Pindamonhangaba - SP.
+          </p>
+        </div>
+
+        <!-- Links Rápidos -->
+        <div class="space-y-2 text-sm">
+          <h4 class="font-display font-bold text-brand-goldLight text-base mb-3">Navegação</h4>
+          <ul class="space-y-2 text-brand-cream/85">
+            <li><a href="#mais-pedidos" class="hover:text-brand-goldLight transition-colors">Mais Pedidos</a></li>
+            <li><a href="#cardapio" class="hover:text-brand-goldLight transition-colors">Cardápio Completo</a></li>
+            <li><a href="#bolos" class="hover:text-brand-goldLight transition-colors">Bolos Sob Encomenda</a></li>
+            <li><a href="#localizacao" class="hover:text-brand-goldLight transition-colors">Localização & Horários</a></li>
+          </ul>
+        </div>
+
+        <!-- Contatos Diretos -->
+        <div class="space-y-2 text-sm">
+          <h4 class="font-display font-bold text-brand-goldLight text-base mb-3">Fale Conosco</h4>
+          <p class="text-brand-cream/85">📍 R. São Bento do Sapucaí, 408 - Alto do Cardoso</p>
+          <p class="text-brand-cream/85">📞 Atendimento: (12) 99155-4478</p>
+          <p class="text-brand-cream/85">🎂 Encomendas: (12) 99659-0410</p>
+          <p class="text-brand-cream/85">📸 @paoquentepadaria</p>
+        </div>
+
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-brand-cream/70">
+        <p>© 2026 Pão Quente Padaria • Pindamonhangaba - SP. Todos os direitos reservados.</p>
+        <p>Seg–Sáb: 06h às 21h45 | Dom: 06h às 15h</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       BOTÃO FLUTUANTE DE SACOLA (MOBILE / DESKTOP)
+  ========================================================= -->
+  <button 
+    id="floating-cart-btn" 
+    onclick="toggleCartDrawer()" 
+    class="fixed bottom-5 right-5 z-40 bg-brand-burgundy hover:bg-brand-burgundyDark text-white px-5 py-3.5 rounded-full shadow-warm-lg border-2 border-brand-gold flex items-center gap-3 transition-transform hover:scale-105 active:scale-95"
+  >
+    <span class="text-xl">🛍️</span>
+    <div class="text-left leading-tight">
+      <span class="block text-[11px] text-brand-goldLight font-bold uppercase">Seu Pedido</span>
+      <span id="floating-cart-total" class="block text-sm font-extrabold">0 itens • R$ 0,00</span>
+    </div>
+  </button>
+
+  <!-- =========================================================
+       DRAWER LATERAL DA SACOLA DE PEDIDOS (WHATSAPP)
+  ========================================================= -->
+  <div id="cart-drawer-backdrop" onclick="toggleCartDrawer()" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+  
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-brand-cream z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Cabeçalho da Sacola -->
+    <div class="bg-brand-burgundy text-white px-6 py-5 flex items-center justify-between border-b-2 border-brand-gold">
+      <div class="flex items-center gap-2.5">
+        <span class="text-2xl">🛍️</span>
+        <div>
+          <h3 class="font-display font-bold text-lg text-brand-goldLight">Sua Sacola de Pedido</h3>
+          <p class="text-xs text-brand-cream/80">Envio direto para o WhatsApp da padaria</p>
+        </div>
+      </div>
+      <button onclick="toggleCartDrawer()" class="p-2 rounded-xl hover:bg-white/10 text-white font-bold text-lg" aria-label="Fechar Sacola">
+        ✕
+      </button>
+    </div>
+
+    <!-- Lista de Itens na Sacola -->
+    <div id="cart-items-list" class="flex-1 overflow-y-auto p-6 space-y-3">
+      <!-- Renderizado via JS -->
+    </div>
+
+    <!-- Rodapé da Sacola / Finalizar -->
+    <div class="bg-white border-t border-brand-gold/30 p-6 space-y-4">
+      <!-- Forma de Recebimento -->
+      <div>
+        <label class="block text-xs font-extrabold uppercase tracking-wider text-brand-brownMuted mb-1.5">Como deseja receber?</label>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="setDeliveryMode('Entrega')" id="mode-entrega" class="delivery-mode-btn py-2 px-2 rounded-xl text-xs font-bold border-2 border-brand-burgundy bg-brand-burgundy text-white">🛵 Entrega</button>
+          <button type="button" onclick="setDeliveryMode('Retirada')" id="mode-retirada" class="delivery-mode-btn py-2 px-2 rounded-xl text-xs font-bold border-2 border-brand-gold/40 bg-brand-cream text-brand-brown">🛍️ Retirar</button>
+          <button type="button" onclick="setDeliveryMode('Local')" id="mode-local" class="delivery-mode-btn py-2 px-2 rounded-xl text-xs font-bold border-2 border-brand-gold/40 bg-brand-cream text-brand-brown">🍽️ No Local</button>
+        </div>
+      </div>
+
+      <!-- Observação / Endereço -->
+      <div>
+        <input 
+          type="text" 
+          id="cart-customer-note" 
+          placeholder="Seu nome, endereço de entrega ou observação..." 
+          class="w-full px-3.5 py-2.5 rounded-xl bg-brand-cream border border-brand-gold/50 text-xs sm:text-sm text-brand-brown focus:outline-none focus:border-brand-burgundy"
+        />
+      </div>
+
+      <div class="flex items-center justify-between pt-1">
+        <span class="text-sm font-bold text-brand-brownMuted">Total do Pedido:</span>
+        <span id="cart-drawer-total" class="font-display font-extrabold text-2xl text-brand-burgundy">R$ 0,00</span>
+      </div>
+
+      <div class="flex gap-2">
+        <button onclick="clearCart()" class="px-4 py-3.5 rounded-2xl border border-brand-brown/20 text-brand-brownMuted hover:text-brand-burgundy text-xs font-bold transition-colors">
+          Limpar
+        </button>
+        <button onclick="checkoutWhatsApp()" class="flex-1 bg-[#1E8E3E] hover:bg-[#167030] text-white font-extrabold py-3.5 px-5 rounded-2xl shadow-md flex items-center justify-center gap-2 transition-all active:scale-95 text-sm">
+          <span>Enviar Pedido no WhatsApp</span>
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       JAVASCRIPT COMPLETO (DADOS DO CARDÁPIO, SACOLA, BOLOS, HORÁRIOS)
+  ========================================================= -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. BASE DE DADOS COMPLETA DO CARDÁPIO OFICIAL
+    // ---------------------------------------------------------
+    const MENU_CATEGORIES = [
+      { id: 'todos', label: 'Todos' },
+      { id: 'mais-pedidos', label: '🔥 Mais Pedidos' },
+      { id: 'cafe-salgados', label: '☕ Café da Manhã & Salgados' },
+      { id: 'lanches-naturais', label: '🥖 Lanches Naturais' },
+      { id: 'burguers', label: '🍔 Burguers' },
+      { id: 'tapioca-omelete', label: '🥞 Tapioca, Crepioca & Omeletes' },
+      { id: 'adicionais', label: '➕ Adicionais' },
+      { id: 'cafes-expressos', label: '🫖 Cafés & Expressos' },
+      { id: 'bebidas-chopp', label: '🥤 Bebidas & Chopp' },
+      { id: 'acai-sobremesas', label: '🍨 Açaí & Sobremesas' }
+    ];
+
+    const MENU_ITEMS = [
+      // MAIS PEDIDOS & COMBOS
+      {
+        id: 'mp-torta-frango',
+        name: 'Torta de Frango (Pedaço)',
+        category: 'cafe-salgados',
+        bestseller: true,
+        description: 'Deliciosa torta de frango com massa levinha e fresquinha.',
+        variants: [{ label: 'Pedaço', price: 12.00 }]
+      },
+      {
+        id: 'mp-combo-1',
+        name: 'Combo 1 - 2 X-Bacon + Coca 600ml',
+        category: 'burguers',
+        bestseller: true,
+        description: 'Dois Burguers X-Bacon completos + 1 Coca-Cola 600ml gelada.',
+        variants: [{ label: 'Combo', price: 45.00 }]
+      },
+      {
+        id: 'mp-combo-2',
+        name: 'Combo 2 - 2 X-Pão Quente + Coca 600ml',
+        category: 'burguers',
+        bestseller: true,
+        description: 'Dois Burguers especiais X-Pão Quente + 1 Coca-Cola 600ml.',
+        variants: [{ label: 'Combo', price: 55.00 }]
+      },
+      {
+        id: 'mp-combo-3',
+        name: 'Combo 3 - Pão c/ Requeijão + Café',
+        category: 'cafe-salgados',
+        bestseller: true,
+        description: 'Delicioso pão de sal com requeijão cremoso (Simples ou na Chapa) + Café.',
+        variants: [
+          { label: 'Simples', price: 12.00 },
+          { label: 'Na Chapa', price: 14.00 }
+        ]
+      },
+      {
+        id: 'mp-combo-4',
+        name: 'Combo 4 - Pão de Queijo + Café Puro',
+        category: 'cafe-salgados',
+        bestseller: true,
+        description: 'Pão de queijo grande quentinho acompanhado de café puro.',
+        variants: [{ label: 'Combo', price: 9.99 }]
+      },
+
+      // CAFÉ DA MANHÃ & SALGADOS
+      {
+        id: 'cs-salgados',
+        name: 'Salgados Assados e Fritos',
+        category: 'cafe-salgados',
+        bestseller: false,
+        description: 'Coxinha, Kibe, Enroladinho, Hamburgão, Hot-Dog Americano, Esfiha ou Pizza enrolada.',
+        variants: [
+          { label: 'Coxinha', price: 10.00 },
+          { label: 'Kibe', price: 10.00 },
+          { label: 'Enroladinho', price: 10.00 },
+          { label: 'Hamburgão', price: 10.00 },
+          { label: 'Hot-Dog Americano', price: 10.00 },
+          { label: 'Esfiha', price: 10.00 },
+          { label: 'Pizza Enrolada', price: 10.00 }
+        ]
+      },
+      {
+        id: 'cs-pao-manteiga',
+        name: 'Pão com Manteiga',
+        category: 'cafe-salgados',
+        bestseller: false,
+        description: 'Tradicional pão francês fresquinho com manteiga.',
+        variants: [
+          { label: 'Simples', price: 4.00 },
+          { label: 'Na Chapa', price: 5.00 }
+        ]
+      },
+      {
+        id: 'cs-pao-queijo',
+        name: 'Pão de Queijo',
+        category: 'cafe-salgados',
+        bestseller: false,
+        description: 'Tradicional pão de queijo assado na hora.',
+        variants: [{ label: 'Unidade', price: 7.00 }]
+      },
+      {
+        id: 'cs-queijo-quente',
+        name: 'Queijo Quente',
+        category: 'cafe-salgados',
+        bestseller: false,
+        description: 'O tradicional queijo quente da casa na chapa.',
+        variants: [{ label: 'Unidade', price: 10.00 }]
+      },
+      {
+        id: 'cs-pao-queijo-minas',
+        name: 'Pão c/ Queijo Minas',
+        category: 'cafe-salgados',
+        bestseller: false,
+        description: 'Delicioso pão de sal com queijo minas tradicional. Simples ou na Chapa.',
+        variants: [
+          { label: 'Simples', price: 10.00 },
+          { label: 'Na Chapa', price: 11.00 }
+        ]
+      },
+      {
+        id: 'cs-pao-requeijao',
+        name: 'Pão c/ Requeijão',
+        category: 'cafe-salgados',
+        bestseller: false,
+        description: 'Delicioso pão de sal com requeijão cremoso. Simples ou na Chapa.',
+        variants: [
+          { label: 'Simples', price: 8.00 },
+          { label: 'Na Chapa', price: 10.00 }
+        ]
+      },
+      {
+        id: 'cs-pao-mortadela',
+        name: 'Pão c/ Mortadela',
+        category: 'cafe-salgados',
+        bestseller: false,
+        description: 'Tradicional pão francês com mortadela fatiada. Simples ou na chapa.',
+        variants: [
+          { label: 'Simples', price: 10.00 },
+          { label: 'Na Chapa', price: 11.00 }
+        ]
+      },
+      {
+        id: 'cs-pao-ovo',
+        name: 'Pão c/ Ovo',
+        category: 'cafe-salgados',
+        bestseller: false,
+        description: 'Tradicional pão com ovo feito na hora. Simples ou com Mussarela.',
+        variants: [
+          { label: 'Simples', price: 8.00 },
+          { label: 'c/ Mussarela', price: 10.00 }
+        ]
+      },
+      {
+        id: 'cs-misto-presunto-queijo',
+        name: 'Misto Presunto e Queijo',
+        category: 'cafe-salgados',
+        bestseller: false,
+        description: 'Tradicional misto de presunto e queijo mussarela.',
+        variants: [
+          { label: 'Frio', price: 12.00 },
+          { label: 'Quente', price: 13.00 }
+        ]
+      },
+      {
+        id: 'cs-misto-pao-queijo',
+        name: 'Misto no Pão de Queijo',
+        category: 'cafe-salgados',
+        bestseller: false,
+        description: 'Delicioso misto de presunto e queijo feito no pão de queijo.',
+        variants: [{ label: 'Unidade', price: 14.00 }]
+      },
+      {
+        id: 'cs-bauru',
+        name: 'Bauru',
+        category: 'cafe-salgados',
+        bestseller: true,
+        description: 'Pão francês c/ presunto, queijo mussarela derretido e fatias de tomate.',
+        variants: [{ label: 'Unidade', price: 12.00 }]
+      },
+      {
+        id: 'cs-americano',
+        name: 'Americano',
+        category: 'cafe-salgados',
+        bestseller: false,
+        description: 'Tradicional americano com ovos, tomate, salada, presunto e queijo.',
+        variants: [{ label: 'Unidade', price: 15.00 }]
+      },
+      {
+        id: 'cs-ovos-mexidos',
+        name: 'Ovos Mexidos',
+        category: 'cafe-salgados',
+        bestseller: false,
+        description: 'Ovos mexidos cremosos feitos na hora.',
+        variants: [{ label: 'Porção', price: 8.00 }]
+      },
+      {
+        id: 'cs-ovos-mexidos-bacon',
+        name: 'Ovos Mexidos c/ Bacon',
+        category: 'cafe-salgados',
+        bestseller: false,
+        description: 'Ovos mexidos cremosos com cubos de bacon crocante.',
+        variants: [{ label: 'Porção', price: 12.00 }]
+      },
+      {
+        id: 'cs-peito-peru-minas',
+        name: 'Pão c/ Peito de Peru e Queijo Minas (Chapa)',
+        category: 'cafe-salgados',
+        bestseller: false,
+        description: 'Pão francês com peito de peru e queijo minas fresco feito na chapa.',
+        variants: [{ label: 'Na Chapa', price: 16.00 }]
+      },
+
+      // LANCHES NATURAIS (PÃO FRANCÊS)
+      {
+        id: 'ln-presunto-queijo',
+        name: 'X - Presunto e Queijo (Natural)',
+        category: 'lanches-naturais',
+        bestseller: false,
+        description: 'Pão francês c/ presunto, queijo mussarela derretido e fatias de tomate.',
+        variants: [{ label: 'Unidade', price: 15.00 }]
+      },
+      {
+        id: 'ln-frango',
+        name: 'X - Frango (Natural)',
+        category: 'lanches-naturais',
+        bestseller: false,
+        description: 'Pão francês c/ frango desfiado temperado, requeijão e salada.',
+        variants: [{ label: 'Unidade', price: 17.00 }]
+      },
+      {
+        id: 'ln-peito-peru-minas',
+        name: 'X - Peito de Peru c/ Queijo Minas',
+        category: 'lanches-naturais',
+        bestseller: false,
+        description: 'Pão francês c/ peito de peru, queijo minas fresco e salada.',
+        variants: [{ label: 'Unidade', price: 18.00 }]
+      },
+      {
+        id: 'ln-salame',
+        name: 'X - Salame',
+        category: 'lanches-naturais',
+        bestseller: false,
+        description: 'Pão francês c/ salame fatiado, mussarela e salada.',
+        variants: [{ label: 'Unidade', price: 20.00 }]
+      },
+
+      // BURGUERS (PÃO DE HAMBÚRGUER)
+      {
+        id: 'bg-x-burguer',
+        name: 'X - Burguer',
+        category: 'burguers',
+        bestseller: false,
+        description: 'Pão de hambúrguer, maionese, carne e duas fatias de queijo.',
+        variants: [{ label: 'Unidade', price: 19.00 }]
+      },
+      {
+        id: 'bg-x-salada',
+        name: 'X - Salada',
+        category: 'burguers',
+        bestseller: false,
+        description: 'Pão de hambúrguer, carne, maionese, 2 fatias de queijo e salada.',
+        variants: [{ label: 'Unidade', price: 22.00 }]
+      },
+      {
+        id: 'bg-x-bacon',
+        name: 'X - Bacon',
+        category: 'burguers',
+        bestseller: true,
+        description: 'Pão de hambúrguer, maionese, carne, duas fatias de queijo, salada e bacon.',
+        variants: [{ label: 'Unidade', price: 25.00 }]
+      },
+      {
+        id: 'bg-x-egg',
+        name: 'X - Egg',
+        category: 'burguers',
+        bestseller: false,
+        description: 'Pão de hambúrguer, maionese, carne, duas fatias de queijo, ovos e salada.',
+        variants: [{ label: 'Unidade', price: 25.00 }]
+      },
+      {
+        id: 'bg-x-carijo',
+        name: 'X - Carijó',
+        category: 'burguers',
+        bestseller: false,
+        description: 'Pão de hambúrguer, maionese, frango desfiado, duas fatias de queijo e salada.',
+        variants: [{ label: 'Unidade', price: 25.00 }]
+      },
+      {
+        id: 'bg-x-tudo',
+        name: 'X - Tudo',
+        category: 'burguers',
+        bestseller: false,
+        description: 'Pão de hambúrguer, maionese, carne, duas fatias de queijo, ovos, bacon e salada.',
+        variants: [{ label: 'Unidade', price: 28.00 }]
+      },
+      {
+        id: 'bg-x-pao-quente',
+        name: 'X - Pão Quente',
+        category: 'burguers',
+        bestseller: true,
+        description: 'Pão de hambúrguer, maionese, duas carnes, duas fatias de queijo e duas porções de bacon.',
+        variants: [{ label: 'Especial da Casa', price: 30.00 }]
+      },
+      {
+        id: 'bg-x-brasileiro',
+        name: 'X - Brasileiro',
+        category: 'burguers',
+        bestseller: false,
+        description: 'Pão de hambúrguer, maionese, mortadela defumada, queijo, batata palha e salada.',
+        variants: [{ label: 'Unidade', price: 16.00 }]
+      },
+
+      // TAPIOCA E CREPIOCA
+      {
+        id: 'tc-manteiga',
+        name: 'Tapioca / Crepioca - Manteiga',
+        category: 'tapioca-omelete',
+        bestseller: false,
+        description: 'Feita na hora com manteiga derretida.',
+        variants: [
+          { label: 'Tapioca', price: 15.00 },
+          { label: 'Crepioca', price: 15.00 }
+        ]
+      },
+      {
+        id: 'tc-presunto-queijo',
+        name: 'Tapioca / Crepioca - Presunto e Queijo',
+        category: 'tapioca-omelete',
+        bestseller: false,
+        description: 'Recheio generoso de presunto e queijo derretido.',
+        variants: [
+          { label: 'Tapioca', price: 18.00 },
+          { label: 'Crepioca', price: 18.00 }
+        ]
+      },
+      {
+        id: 'tc-frango-queijo',
+        name: 'Tapioca / Crepioca - Frango c/ Queijo',
+        category: 'tapioca-omelete',
+        bestseller: false,
+        description: 'Frango desfiado temperado com queijo derretido.',
+        variants: [
+          { label: 'Tapioca', price: 18.00 },
+          { label: 'Crepioca', price: 18.00 }
+        ]
+      },
+      {
+        id: 'tc-minas-tomate',
+        name: 'Tapioca / Crepioca - Queijo Minas c/ Tomate',
+        category: 'tapioca-omelete',
+        bestseller: false,
+        description: 'Leve e saborosa com queijo minas fresco e tomate.',
+        variants: [
+          { label: 'Tapioca', price: 18.00 },
+          { label: 'Crepioca', price: 18.00 }
+        ]
+      },
+      {
+        id: 'tc-peito-peru-minas',
+        name: 'Tapioca / Crepioca - Peito de Peru c/ Qjo Minas',
+        category: 'tapioca-omelete',
+        bestseller: false,
+        description: 'Combinação equilibrada de peito de peru e queijo minas.',
+        variants: [
+          { label: 'Tapioca', price: 18.00 },
+          { label: 'Crepioca', price: 18.00 }
+        ]
+      },
+      {
+        id: 'tc-queijo-bacon',
+        name: 'Tapioca / Crepioca - Queijo e Bacon',
+        category: 'tapioca-omelete',
+        bestseller: false,
+        description: 'Queijo derretido com cubos crocantes de bacon.',
+        variants: [
+          { label: 'Tapioca', price: 18.00 },
+          { label: 'Crepioca', price: 18.00 }
+        ]
+      },
+      {
+        id: 'tc-brocolis-queijo',
+        name: 'Tapioca / Crepioca - Brócolis com Queijo',
+        category: 'tapioca-omelete',
+        bestseller: false,
+        description: 'Brócolis selecionado com queijo derretido.',
+        variants: [
+          { label: 'Tapioca', price: 19.00 },
+          { label: 'Crepioca', price: 19.00 }
+        ]
+      },
+      {
+        id: 'tc-brocolis-bacon',
+        name: 'Tapioca / Crepioca - Brócolis com Bacon',
+        category: 'tapioca-omelete',
+        bestseller: false,
+        description: 'Brócolis refogado com bacon crocante.',
+        variants: [
+          { label: 'Tapioca', price: 19.00 },
+          { label: 'Crepioca', price: 19.00 }
+        ]
+      },
+      {
+        id: 'tc-creme-avela',
+        name: 'Tapioca / Crepioca - Creme de Avelã',
+        category: 'tapioca-omelete',
+        bestseller: false,
+        description: 'Opção doce irresistível com creme de avelã.',
+        variants: [
+          { label: 'Tapioca', price: 20.00 },
+          { label: 'Crepioca', price: 20.00 }
+        ]
+      },
+
+      // OMELETE (OPCIONAL: TORRADA E SALADA +R$ 2,00)
+      {
+        id: 'om-queijo-bacon',
+        name: 'Omelete - Queijo e Bacon',
+        category: 'tapioca-omelete',
+        bestseller: false,
+        description: 'Omelete fofinho com queijo e bacon. Opcional: torrada e salada (+R$ 2,00).',
+        variants: [
+          { label: 'Simples', price: 18.00 },
+          { label: '+ Torrada e Salada', price: 20.00 }
+        ]
+      },
+      {
+        id: 'om-presunto-queijo',
+        name: 'Omelete - Presunto e Queijo',
+        category: 'tapioca-omelete',
+        bestseller: false,
+        description: 'Omelete tradicional de presunto e queijo. Opcional: torrada e salada (+R$ 2,00).',
+        variants: [
+          { label: 'Simples', price: 18.00 },
+          { label: '+ Torrada e Salada', price: 20.00 }
+        ]
+      },
+      {
+        id: 'om-frango-queijo',
+        name: 'Omelete - Frango com Queijo',
+        category: 'tapioca-omelete',
+        bestseller: false,
+        description: 'Omelete recheado com frango desfiado e queijo. Opcional: torrada e salada (+R$ 2,00).',
+        variants: [
+          { label: 'Simples', price: 18.00 },
+          { label: '+ Torrada e Salada', price: 20.00 }
+        ]
+      },
+      {
+        id: 'om-minas-tomate',
+        name: 'Omelete - Queijo Minas com Tomate',
+        category: 'tapioca-omelete',
+        bestseller: false,
+        description: 'Omelete leve de queijo minas e tomate. Opcional: torrada e salada (+R$ 2,00).',
+        variants: [
+          { label: 'Simples', price: 18.00 },
+          { label: '+ Torrada e Salada', price: 20.00 }
+        ]
+      },
+      {
+        id: 'om-peito-peru-minas',
+        name: 'Omelete - Peito de Peru com Qjo Minas',
+        category: 'tapioca-omelete',
+        bestseller: false,
+        description: 'Omelete nutritivo com peito de peru e queijo minas. Opcional: torrada e salada (+R$ 2,00).',
+        variants: [
+          { label: 'Simples', price: 18.00 },
+          { label: '+ Torrada e Salada', price: 20.00 }
+        ]
+      },
+
+      // ADICIONAIS
+      { id: 'ad-ovo', name: 'Adicional: Ovo (1 und)', category: 'adicionais', bestseller: false, description: 'Porção extra de ovo.', variants: [{ label: '1 und', price: 3.00 }] },
+      { id: 'ad-tomate', name: 'Adicional: Tomate', category: 'adicionais', bestseller: false, description: 'Porção extra de tomate fatiado.', variants: [{ label: 'Porção', price: 3.00 }] },
+      { id: 'ad-alface', name: 'Adicional: Alface', category: 'adicionais', bestseller: false, description: 'Porção extra de alface fresca.', variants: [{ label: 'Porção', price: 3.00 }] },
+      { id: 'ad-manteiga', name: 'Adicional: Manteiga', category: 'adicionais', bestseller: false, description: 'Porção extra de manteiga.', variants: [{ label: 'Porção', price: 3.00 }] },
+      { id: 'ad-batata-palha', name: 'Adicional: Batata Palha', category: 'adicionais', bestseller: false, description: 'Porção extra de batata palha crocante.', variants: [{ label: 'Porção', price: 3.00 }] },
+      { id: 'ad-catupiry', name: 'Adicional: Catupiry', category: 'adicionais', bestseller: false, description: 'Porção extra de Catupiry cremoso.', variants: [{ label: 'Porção', price: 4.00 }] },
+      { id: 'ad-presunto-queijo', name: 'Adicional: Presunto e Queijo', category: 'adicionais', bestseller: false, description: 'Porção extra de presunto e queijo.', variants: [{ label: 'Porção', price: 5.00 }] },
+      { id: 'ad-queijo-minas', name: 'Adicional: Queijo Minas', category: 'adicionais', bestseller: false, description: 'Porção extra de queijo minas.', variants: [{ label: 'Porção', price: 6.00 }] },
+      { id: 'ad-bacon', name: 'Adicional: Bacon', category: 'adicionais', bestseller: false, description: 'Porção extra de bacon crocante.', variants: [{ label: 'Porção', price: 6.00 }] },
+      { id: 'ad-doce-leite', name: 'Adicional: Doce de Leite', category: 'adicionais', bestseller: false, description: 'Porção extra de doce de leite.', variants: [{ label: 'Porção', price: 6.00 }] },
+      { id: 'ad-salame', name: 'Adicional: Salame', category: 'adicionais', bestseller: false, description: 'Porção extra de salame fatiado.', variants: [{ label: 'Porção', price: 8.00 }] },
+      { id: 'ad-creme-avela', name: 'Adicional: Creme de Avelã', category: 'adicionais', bestseller: false, description: 'Porção extra de creme de avelã.', variants: [{ label: 'Porção', price: 8.00 }] },
+
+      // EXPRESSOS, CAFÉS E BEBIDAS QUENTES
+      {
+        id: 'cf-cafe-leite-expresso',
+        name: 'Café c/ Leite Expresso',
+        category: 'cafes-expressos',
+        bestseller: false,
+        description: 'Café expresso cremoso vaporizado com leite.',
+        variants: [
+          { label: 'Curto', price: 6.00 },
+          { label: 'Duplo', price: 10.00 }
+        ]
+      },
+      {
+        id: 'cf-expresso',
+        name: 'Café Expresso',
+        category: 'cafes-expressos',
+        bestseller: false,
+        description: 'Grãos selecionados extraídos na hora.',
+        variants: [
+          { label: 'Curto', price: 5.00 },
+          { label: 'Duplo', price: 7.00 }
+        ]
+      },
+      {
+        id: 'cf-expresso-americano',
+        name: 'Expresso Americano',
+        category: 'cafes-expressos',
+        bestseller: false,
+        description: 'Expresso suave diluído em água quente.',
+        variants: [{ label: 'Unidade', price: 6.00 }]
+      },
+      {
+        id: 'cf-capuccino',
+        name: 'Capuccino',
+        category: 'cafes-expressos',
+        bestseller: false,
+        description: 'Cremoso e aromático, disponível nos tamanhos P ou G.',
+        variants: [
+          { label: 'Tamanho P', price: 10.00 },
+          { label: 'Tamanho G', price: 13.00 }
+        ]
+      },
+      {
+        id: 'cf-capuccino-avela',
+        name: 'Capuccino c/ Borda de Avelã',
+        category: 'cafes-expressos',
+        bestseller: false,
+        description: 'Capuccino especial servido com borda generosa de creme de avelã.',
+        variants: [{ label: 'Unidade', price: 17.00 }]
+      },
+      {
+        id: 'cf-capuccino-doce-leite',
+        name: 'Capuccino c/ Borda de Doce de Leite',
+        category: 'cafes-expressos',
+        bestseller: false,
+        description: 'Capuccino especial servido com borda cremosa de doce de leite.',
+        variants: [{ label: 'Unidade', price: 17.00 }]
+      },
+      {
+        id: 'cf-capuccino-alpino',
+        name: 'Capuccino Alpino',
+        category: 'cafes-expressos',
+        bestseller: false,
+        description: 'Sabor inconfundível de chocolate Alpino com café cremoso.',
+        variants: [
+          { label: 'Tamanho P', price: 11.00 },
+          { label: 'Tamanho G', price: 13.00 }
+        ]
+      },
+      {
+        id: 'cf-achocolatado-alpino',
+        name: 'Achocolatado Alpino',
+        category: 'cafes-expressos',
+        bestseller: true,
+        description: 'Achocolatado cremoso sabor Alpino, um dos favoritos da casa.',
+        variants: [
+          { label: 'Tamanho P', price: 11.00 },
+          { label: 'Tamanho G', price: 13.00 }
+        ]
+      },
+      {
+        id: 'cf-mocaccino',
+        name: 'Café Mocaccino',
+        category: 'cafes-expressos',
+        bestseller: false,
+        description: 'Combinação perfeita de café expresso, leite vaporizado e calda de chocolate.',
+        variants: [{ label: 'Unidade', price: 12.00 }]
+      },
+      {
+        id: 'cf-cafe-puro',
+        name: 'Café Puro (Coado)',
+        category: 'cafes-expressos',
+        bestseller: false,
+        description: 'Café coado fresquinho passado na hora.',
+        variants: [
+          { label: 'Tamanho P', price: 4.00 },
+          { label: 'Tamanho G', price: 5.00 }
+        ]
+      },
+      {
+        id: 'cf-cafe-leite',
+        name: 'Café c/ Leite (Tradicional)',
+        category: 'cafes-expressos',
+        bestseller: false,
+        description: 'Clássico café com leite quente da padaria.',
+        variants: [
+          { label: 'Tamanho P', price: 5.00 },
+          { label: 'Tamanho G', price: 6.00 }
+        ]
+      },
+      {
+        id: 'cf-nescau',
+        name: 'Achocolatado Nescau',
+        category: 'cafes-expressos',
+        bestseller: false,
+        description: 'Leite quente ou frio com Nescau.',
+        variants: [
+          { label: 'Tamanho P', price: 5.00 },
+          { label: 'Tamanho G', price: 6.00 }
+        ]
+      },
+
+      // BEBIDAS GELADAS & CERVEJAS
+      { id: 'bb-agua-510', name: 'Água Mineral 510ml', category: 'bebidas-chopp', bestseller: false, description: 'Sem gás, gelada.', variants: [{ label: '510ml', price: 3.50 }] },
+      { id: 'bb-agua-gas', name: 'Água Mineral c/ Gás', category: 'bebidas-chopp', bestseller: false, description: 'Com gás, gelada.', variants: [{ label: 'Unidade', price: 4.50 }] },
+      { id: 'bb-refri-200', name: 'Refrigerante 200ml', category: 'bebidas-chopp', bestseller: false, description: 'Garrafa / Caçulinha 200ml.', variants: [{ label: '200ml', price: 3.50 }] },
+      { id: 'bb-refri-ks290', name: 'Refrigerante KS 290ml', category: 'bebidas-chopp', bestseller: false, description: 'Garrafa de vidro 290ml.', variants: [{ label: '290ml', price: 5.00 }] },
+      { id: 'bb-refri-lata', name: 'Refrigerante Lata 350ml', category: 'bebidas-chopp', bestseller: false, description: 'Diversos sabores gelados.', variants: [{ label: 'Lata', price: 7.00 }] },
+      { id: 'bb-refri-1l', name: 'Refrigerante 1 Litro', category: 'bebidas-chopp', bestseller: false, description: 'Garrafa 1L.', variants: [{ label: '1L', price: 8.00 }] },
+      { id: 'bb-refri-2l', name: 'Refrigerante 2 Litros', category: 'bebidas-chopp', bestseller: false, description: 'Ideal para a família.', variants: [{ label: '2L', price: 14.00 }] },
+      { id: 'bb-guaraviton', name: 'Guaraviton 500ml', category: 'bebidas-chopp', bestseller: false, description: 'Bebida refrescante de guaraná.', variants: [{ label: '500ml', price: 6.00 }] },
+      { id: 'bb-vitamina-acai', name: 'Vitamina Açaí e Leite', category: 'bebidas-chopp', bestseller: false, description: 'Batida cremosa na hora.', variants: [{ label: 'Copo', price: 12.00 }] },
+      { id: 'bb-vitamina-frutas', name: 'Vitamina Frutas e Leite', category: 'bebidas-chopp', bestseller: false, description: 'Frutas selecionadas batidas com leite.', variants: [{ label: 'Copo', price: 15.00 }] },
+      { id: 'bb-suco-tropical', name: 'Suco Tropical Sabores', category: 'bebidas-chopp', bestseller: false, description: 'Sabores variados refrescantes.', variants: [{ label: 'Unidade', price: 7.00 }] },
+      {
+        id: 'bb-suco-natural',
+        name: 'Suco Natural da Fruta',
+        category: 'bebidas-chopp',
+        bestseller: false,
+        description: 'Feito na hora: Laranja, Maracujá, Manga, Melancia, Abacaxi, Abacaxi c/ Hortelã ou Limão.',
+        variants: [
+          { label: 'Laranja', price: 12.00 },
+          { label: 'Maracujá', price: 12.00 },
+          { label: 'Manga', price: 12.00 },
+          { label: 'Melancia', price: 12.00 },
+          { label: 'Abacaxi', price: 12.00 },
+          { label: 'Abacaxi c/ Hortelã', price: 12.00 },
+          { label: 'Limão', price: 12.00 }
+        ]
+      },
+      {
+        id: 'bb-cerveja-g1',
+        name: 'Cerveja Lata Grupo 1 (+18)',
+        category: 'bebidas-chopp',
+        bestseller: false,
+        description: 'Império, Amstel, Itaipava, Petra ou Skol.',
+        variants: [
+          { label: 'Império', price: 6.00 },
+          { label: 'Amstel', price: 6.00 },
+          { label: 'Itaipava', price: 6.00 },
+          { label: 'Petra', price: 6.00 },
+          { label: 'Skol', price: 6.00 }
+        ]
+      },
+      {
+        id: 'bb-cerveja-g2',
+        name: 'Cerveja Lata Grupo 2 (+18)',
+        category: 'bebidas-chopp',
+        bestseller: false,
+        description: 'Heineken, Spaten ou Eisenbahn.',
+        variants: [
+          { label: 'Heineken', price: 8.00 },
+          { label: 'Spaten', price: 8.00 },
+          { label: 'Eisenbahn', price: 8.00 }
+        ]
+      },
+      {
+        id: 'bb-long-neck',
+        name: 'Cerveja Long Neck (+18)',
+        category: 'bebidas-chopp',
+        bestseller: false,
+        description: 'Heineken, Spaten ou Corona.',
+        variants: [
+          { label: 'Heineken', price: 10.00 },
+          { label: 'Spaten', price: 10.00 },
+          { label: 'Corona', price: 10.00 }
+        ]
+      },
+      { id: 'bb-cerveja-600', name: 'Cerveja 600ml (+18)', category: 'bebidas-chopp', bestseller: false, description: 'Garrafa 600ml estupidamente gelada.', variants: [{ label: '600ml', price: 20.00 }] },
+      { id: 'bb-chopp-pilsen', name: 'Chopp Pilsen 300ml (NOVO! +18)', category: 'bebidas-chopp', bestseller: false, description: 'Chopp Pilsen tirado na hora, cremoso e gelado.', variants: [{ label: '300ml', price: 14.00 }] },
+      { id: 'bb-chopp-vinho', name: 'Chopp de Vinho 300ml (NOVO! +18)', category: 'bebidas-chopp', bestseller: false, description: 'Chopp de vinho refrescante e encorpado.', variants: [{ label: '300ml', price: 14.00 }] },
+
+      // AÇAÍ E OUTROS / SOBREMESAS
+      {
+        id: 'as-acai',
+        name: 'Açaí no Copo',
+        category: 'acai-sobremesas',
+        bestseller: false,
+        description: 'Açaí cremoso gelado nos tamanhos 300ml, 400ml ou 500ml.',
+        variants: [
+          { label: '300ml', price: 12.00 },
+          { label: '400ml', price: 14.00 },
+          { label: '500ml', price: 16.00 }
+        ]
+      },
+      {
+        id: 'as-acai-ad-simples',
+        name: 'Açaí - Adicional Simples',
+        category: 'acai-sobremesas',
+        bestseller: false,
+        description: 'Leite condensado, Paçoca ou Confete.',
+        variants: [
+          { label: 'Leite Condensado', price: 3.00 },
+          { label: 'Paçoca', price: 3.00 },
+          { label: 'Confete', price: 3.00 }
+        ]
+      },
+      {
+        id: 'as-acai-ad-premium',
+        name: 'Açaí - Adicional Premium (Frutas)',
+        category: 'acai-sobremesas',
+        bestseller: false,
+        description: 'Frutas frescas selecionadas para o seu açaí.',
+        variants: [{ label: 'Frutas', price: 4.00 }]
+      },
+      { id: 'as-donuts', name: 'Donuts Ring Sabores', category: 'acai-sobremesas', bestseller: false, description: 'Massa fofinha com coberturas especiais.', variants: [{ label: 'Unidade', price: 12.00 }] },
+      { id: 'as-bolo-confeitado', name: 'Bolo Confeitado (Pedaço)', category: 'acai-sobremesas', bestseller: false, description: 'Fatia generosa de bolo confeitado fresquinho.', variants: [{ label: 'Pedaço', price: 15.00 }] },
+      { id: 'as-bolo-salgado', name: 'Bolo Salgado (Pedaço)', category: 'acai-sobremesas', bestseller: false, description: 'Tradicional bolo salgado recheado.', variants: [{ label: 'Pedaço', price: 12.00 }] },
+      { id: 'as-bolo-pote-outros', name: 'Bolo de Pote (Sabores Diversos)', category: 'acai-sobremesas', bestseller: false, description: 'Super recheado e molhadinho.', variants: [{ label: 'Pote', price: 12.00 }] },
+      { id: 'as-bolo-pote-nutella', name: 'Bolo de Pote Nutella', category: 'acai-sobremesas', bestseller: false, description: 'Bolo de pote especial recheado com Nutella.', variants: [{ label: 'Pote', price: 14.00 }] },
+      { id: 'as-pudim-pedaco', name: 'Pudim de Leite Condensado (Pedaço)', category: 'acai-sobremesas', bestseller: false, description: 'Clássico pudim lisinho com calda de caramelo.', variants: [{ label: 'Pedaço', price: 10.00 }] },
+      { id: 'as-pudim-alteza', name: 'Pudim Alteza (Copo)', category: 'acai-sobremesas', bestseller: false, description: 'Sobremesa especial servida no copo.', variants: [{ label: 'Copo', price: 15.00 }] }
+    ];
+
+    // ---------------------------------------------------------
+    // 2. ESTADO DA APLICAÇÃO (FILTROS, SACOLA E SIMULADOR)
+    // ---------------------------------------------------------
+    let activeCategory = 'todos';
+    let searchQuery = '';
+    let cart = [];
+    let deliveryMode = 'Entrega';
+    // Armazena a variante selecionada em cada card do cardápio
+    const selectedVariants = {};
+    MENU_ITEMS.forEach(item => {
+      selectedVariants[item.id] = 0;
+    });
+
+    // Tabela de Preços dos Bolos Sob Encomenda
+    const CAKE_PRICES = {
+      bento: { label: 'Bento Cake (2 pessoas)', tradicional: 24.90, premium: 24.90 },
+      mini:  { label: 'MINI (5 pessoas)',        tradicional: 69.90, premium: 79.90 },
+      p:     { label: 'P (10 pessoas)',          tradicional: 119.90, premium: 129.90 },
+      m:     { label: 'M (18 pessoas)',          tradicional: 169.90, premium: 179.90 },
+      g:     { label: 'G (30 pessoas)',          tradicional: 249.90, premium: 259.90 }
+    };
+
+    // ---------------------------------------------------------
+    // 3. FORMATAÇÃO DE MOEDA E TOAST
+    // ---------------------------------------------------------
+    function formatBRL(value) {
+      return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'bg-brand-brown text-white px-4 py-3 rounded-2xl shadow-lg border border-brand-gold flex items-center gap-2.5 text-xs sm:text-sm font-semibold transition-all duration-300 transform translate-y-2 opacity-0';
+      toast.innerHTML = `<span class="text-brand-goldLight text-base">✓</span><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 2600);
+    }
+
+    // ---------------------------------------------------------
+    // 4. RENDERIZAÇÃO DOS MAIS PEDIDOS (DESTAQUES)
+    // ---------------------------------------------------------
+    function renderBestsellers() {
+      const grid = document.getElementById('bestsellers-grid');
+      const bestsellers = MENU_ITEMS.filter(item => item.bestseller);
+
+      grid.innerHTML = bestsellers.map(item => {
+        const hasMultiple = item.variants.length > 1;
+        const selectedIdx = selectedVariants[item.id] || 0;
+        const currentVariant = item.variants[selectedIdx];
+
+        return `
+          <div class="bg-white rounded-3xl p-6 shadow-warm border-2 border-brand-gold/30 hover:border-brand-gold transition-all flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="inline-flex items-center gap-1 bg-brand-burgundy text-brand-goldLight text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+                  ★ Mais Pedido
+                </span>
+                <span class="font-display font-extrabold text-xl text-brand-burgundy">
+                  ${formatBRL(currentVariant.price)}
+                </span>
+              </div>
+
+              <h3 class="font-display font-bold text-xl text-brand-brown group-hover:text-brand-burgundy transition-colors">
+                ${item.name}
+              </h3>
+              <p class="text-sm text-brand-brownMuted mt-2 leading-relaxed">
+                ${item.description}
+              </p>
+
+              ${hasMultiple ? `
+                <div class="mt-4">
+                  <span class="block text-[11px] font-bold uppercase tracking-wider text-brand-brownMuted mb-1.5">Escolha a opção:</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${item.variants.map((v, idx) => `
+                      <button 
+                        type="button"
+                        onclick="selectVariant('${item.id}', ${idx})"
+                        class="text-xs font-bold px-3 py-1.5 rounded-xl border transition-colors ${idx === selectedIdx ? 'bg-brand-burgundy text-white border-brand-burgundy' : 'bg-brand-cream text-brand-brown border-brand-gold/40 hover:border-brand-burgundy'}"
+                      >
+                        ${v.label} (${formatBRL(v.price)})
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-brand-creamDark flex items-center justify-between gap-3">
+              <span class="text-xs font-semibold text-brand-brownMuted">
+                ${hasMultiple ? `Opção: <strong class="text-brand-brown">${currentVariant.label}</strong>` : 'Pronto na hora'}
+              </span>
+              <button 
+                type="button"
+                onclick="addItemToCartById('${item.id}')"
+                class="bg-brand-gold hover:bg-brand-goldLight text-brand-brown font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-xs transition-all active:scale-95 flex items-center gap-1.5"
+              >
+                <span>+ Adicionar</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ---------------------------------------------------------
+    // 5. RENDERIZAÇÃO DO CARDÁPIO COMPLETO E FILTROS
+    // ---------------------------------------------------------
+    function renderCategoryTabs() {
+      const container = document.getElementById('category-tabs');
+      container.innerHTML = MENU_CATEGORIES.map(cat => {
+        const isActive = activeCategory === cat.id;
+        return `
+          <button
+            type="button"
+            onclick="setCategory('${cat.id}')"
+            class="shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all border ${
+              isActive
+                ? 'bg-brand-burgundy text-white border-brand-burgundy shadow-sm'
+                : 'bg-white text-brand-brown border-brand-gold/35 hover:border-brand-burgundy hover:text-brand-burgundy'
+            }"
+          >
+            ${cat.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setCategory(catId) {
+      activeCategory = catId;
+      renderCategoryTabs();
+      renderMenuItems();
+    }
+
+    function filterMenu() {
+      const input = document.getElementById('menu-search');
+      searchQuery = input.value.trim().toLowerCase();
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (searchQuery.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderMenuItems();
+    }
+
+    function clearSearch() {
+      document.getElementById('menu-search').value = '';
+      searchQuery = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      renderMenuItems();
+    }
+
+    function resetMenuFilters() {
+      activeCategory = 'todos';
+      clearSearch();
+      renderCategoryTabs();
+      renderMenuItems();
+    }
+
+    function selectVariant(itemId, variantIndex) {
+      selectedVariants[itemId] = variantIndex;
+      renderBestsellers();
+      renderMenuItems();
+    }
+
+    function renderMenuItems() {
+      const container = document.getElementById('menu-items-container');
+      const emptyState = document.getElementById('menu-empty-state');
+      const countLabel = document.getElementById('menu-results-count');
+      const noteBox = document.getElementById('category-note');
+      const noteText = document.getElementById('category-note-text');
+
+      // Exibir dicas contextuais da categoria
+      if (activeCategory === 'tapioca-omelete') {
+        noteBox.classList.remove('hidden');
+        noteText.innerHTML = '<strong>Dica da Casa:</strong> Nos omeletes, você pode adicionar <strong>torrada e salada por apenas +R$ 2,00</strong> selecionando a opção diretamente no card.';
+      } else if (activeCategory === 'adicionais') {
+        noteBox.classList.remove('hidden');
+        noteText.innerHTML = '<strong>Personalize seu lanche:</strong> Adicione ingredientes extras ao seu pão na chapa, burguer, tapioca ou omelete.';
+      } else {
+        noteBox.classList.add('hidden');
+      }
+
+      const filtered = MENU_ITEMS.filter(item => {
+        const matchesCat =
+          activeCategory === 'todos' ||
+          (activeCategory === 'mais-pedidos' && item.bestseller) ||
+          item.category === activeCategory;
+
+        const matchesSearch =
+          searchQuery === '' ||
+          item.name.toLowerCase().includes(searchQuery) ||
+          item.description.toLowerCase().includes(searchQuery) ||
+          item.variants.some(v => v.label.toLowerCase().includes(searchQuery));
+
+        return matchesCat && matchesSearch;
+      });
+
+      countLabel.textContent = `Exibindo ${filtered.length} ${filtered.length === 1 ? 'item' : 'itens'}`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      container.innerHTML = filtered.map(item => {
+        const hasMultiple = item.variants.length > 1;
+        const selectedIdx = selectedVariants[item.id] || 0;
+        const currentVariant = item.variants[selectedIdx];
+
+        return `
+          <div class="bg-white rounded-2xl p-5 shadow-xs border border-brand-gold/30 hover:border-brand-burgundy/50 transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="font-bold text-base text-brand-brown leading-snug">
+                  ${item.name}
+                  ${item.bestseller ? '<span class="ml-1.5 inline-block bg-brand-gold/30 text-brand-burgundy text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md align-middle">Top</span>' : ''}
+                </h3>
+                <span class="font-display font-extrabold text-lg text-brand-burgundy shrink-0">
+                  ${formatBRL(currentVariant.price)}
+                </span>
+              </div>
+
+              <p class="text-xs sm:text-sm text-brand-brownMuted mt-1.5 leading-relaxed">
+                ${item.description}
+              </p>
+
+              ${hasMultiple ? `
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                  ${item.variants.map((v, idx) => `
+                    <button 
+                      type="button"
+                      onclick="selectVariant('${item.id}', ${idx})"
+                      class="text-[11px] font-bold px-2.5 py-1 rounded-lg border transition-colors ${
+                        idx === selectedIdx
+                          ? 'bg-brand-burgundy text-white border-brand-burgundy'
+                          : 'bg-brand-cream text-brand-brown border-brand-gold/40 hover:border-brand-burgundy'
+                      }"
+                    >
+                      ${v.label} • ${formatBRL(v.price)}
+                    </button>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-brand-creamDark flex items-center justify-between">
+              <span class="text-[11px] font-medium text-brand-brownMuted">
+                ${hasMultiple ? `Selecionado: <strong>${currentVariant.label}</strong>` : currentVariant.label}
+              </span>
+              <button 
+                type="button"
+                onclick="addItemToCartById('${item.id}')"
+                class="bg-brand-burgundy hover:bg-brand-burgundyDark text-white font-bold text-xs px-3.5 py-2 rounded-xl transition-all active:scale-95"
+              >
+                + Adicionar
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ---------------------------------------------------------
+    // 6. SACOLA DE PEDIDOS E ENVIO PARA O WHATSAPP
+    // ---------------------------------------------------------
+    function addItemToCartById(itemId) {
+      const item = MENU_ITEMS.find(i => i.id === itemId);
+      if (!item) return;
+
+      const selectedIdx = selectedVariants[item.id] || 0;
+      const variant = item.variants[selectedIdx];
+      const fullName = item.variants.length > 1 ? `${item.name} (${variant.label})` : item.name;
+
+      addToCart(fullName, variant.price);
+    }
+
+    function addToCart(name, price) {
+      const existing = cart.find(c => c.name === name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ name, price, qty: 1 });
+      }
+      updateCartUI();
+      showToast(`"${name}" adicionado à sacola!`);
+    }
+
+    function updateCartQty(index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    function clearCart() {
+      cart = [];
+      updateCartUI();
+      showToast('Sacola esvaziada.');
+    }
+
+    function setDeliveryMode(mode) {
+      deliveryMode = mode;
+      document.querySelectorAll('.delivery-mode-btn').forEach(btn => {
+        btn.classList.remove('border-brand-burgundy', 'bg-brand-burgundy', 'text-white');
+        btn.classList.add('border-brand-gold/40', 'bg-brand-cream', 'text-brand-brown');
+      });
+
+      const activeBtn = document.getElementById(`mode-${mode.toLowerCase()}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('border-brand-gold/40', 'bg-brand-cream', 'text-brand-brown');
+        activeBtn.classList.add('border-brand-burgundy', 'bg-brand-burgundy', 'text-white');
+      }
+    }
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+      const totalAmount = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+
+      document.getElementById('header-cart-badge').textContent = totalQty;
+      document.getElementById('floating-cart-total').textContent = `${totalQty} ${totalQty === 1 ? 'item' : 'itens'} • ${formatBRL(totalAmount)}`;
+      document.getElementById('cart-drawer-total').textContent = formatBRL(totalAmount);
+
+      const listContainer = document.getElementById('cart-items-list');
+
+      if (cart.length === 0) {
+        listContainer.innerHTML = `
+          <div class="text-center py-12">
+            <div class="text-4xl mb-3">🥐</div>
+            <h4 class="font-display font-bold text-lg text-brand-brown">Sua sacola está vazia</h4>
+            <p class="text-xs text-brand-brownMuted mt-1 max-w-xs mx-auto">
+              Explore nosso cardápio e clique em "+ Adicionar" para montar seu pedido rapidinho!
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      listContainer.innerHTML = cart.map((item, idx) => `
+        <div class="bg-white p-3.5 rounded-2xl border border-brand-gold/30 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <h5 class="font-bold text-sm text-brand-brown truncate">${item.name}</h5>
+            <span class="text-xs font-semibold text-brand-burgundy">${formatBRL(item.price)} cada</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="updateCartQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-brand-creamDark hover:bg-brand-gold/40 font-bold text-brand-brown flex items-center justify-center">−</button>
+            <span class="text-sm font-extrabold w-5 text-center">${item.qty}</span>
+            <button onclick="updateCartQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-brand-burgundy text-white font-bold flex items-center justify-center">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCartDrawer() {
+      const drawer = document.getElementById('cart-drawer');
+      const backdrop = document.getElementById('cart-drawer-backdrop');
+      const isClosed = drawer.classList.contains('translate-x-full');
+
+      if (isClosed) {
+        drawer.classList.remove('translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        drawer.classList.add('translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function checkoutWhatsApp() {
+      if (cart.length === 0) {
+        showToast('Adicione pelo menos 1 item do cardápio antes de enviar.');
+        return;
+      }
+
+      const customerNote = document.getElementById('cart-customer-note').value.trim();
+      const totalAmount = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+
+      let message = `Olá, *Pão Quente Padaria*! 🥐\nGostaria de fazer o seguinte pedido pelo site:\n\n`;
+      cart.forEach(item => {
+        message += `• *${item.qty}x* ${item.name} — ${formatBRL(item.price * item.qty)}\n`;
+      });
+      message += `\n*Total Estimado:* ${formatBRL(totalAmount)}`;
+      message += `\n*Modalidade:* ${deliveryMode}`;
+      if (customerNote) {
+        message += `\n*Observação / Endereço:* ${customerNote}`;
+      }
+
+      const encoded = encodeURIComponent(message);
+      window.open(`https://wa.me/5512991554478?text=${encoded}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // ---------------------------------------------------------
+    // 7. SIMULADOR DE BOLOS SOB ENCOMENDA
+    // ---------------------------------------------------------
+    function updateCakeSimulator() {
+      const sizeKey = document.getElementById('cake-size').value;
+      const flavorRaw = document.getElementById('cake-flavor').value;
+      const [tier, flavorName] = flavorRaw.split('|');
+
+      const sizeInfo = CAKE_PRICES[sizeKey];
+      const price = sizeInfo[tier];
+
+      document.getElementById('cake-summary-label').textContent = `${sizeInfo.label} • ${flavorName}`;
+      document.getElementById('cake-price-display').textContent = formatBRL(price);
+    }
+
+    function sendCakeOrder(phoneNumber) {
+      const sizeKey = document.getElementById('cake-size').value;
+      const flavorRaw = document.getElementById('cake-flavor').value;
+      const notes = document.getElementById('cake-notes').value.trim();
+      const [tier, flavorName] = flavorRaw.split('|');
+
+      const sizeInfo = CAKE_PRICES[sizeKey];
+      const price = sizeInfo[tier];
+
+      let msg = `Olá, *Pão Quente Padaria*! 🎂\nGostaria de fazer uma *encomenda de bolo*:\n\n`;
+      msg += `• *Tamanho:* ${sizeInfo.label}\n`;
+      msg += `• *Linha:* ${tier === 'premium' ? 'Premium Especial' : 'Tradicional'}\n`;
+      msg += `• *Sabor:* ${flavorName}\n`;
+      msg += `• *Valor da Tabela:* ${formatBRL(price)}\n`;
+      if (notes) {
+        msg += `• *Data / Observação:* ${notes}\n`;
+      }
+      msg += `\nPodemos confirmar a disponibilidade?`;
+
+      window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // ---------------------------------------------------------
+    // 8. INDICADOR EM TEMPO REAL DE FUNCIONAMENTO (BRASÍLIA)
+    // ---------------------------------------------------------
+    function updateOpeningStatus() {
+      try {
+        // Obtém dia da semana e hora atual no fuso horário de São Paulo/Brasília
+        const now = new Date();
+        const spString = now.toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' });
+        const spDate = new Date(spString);
+
+        const day = spDate.getDay(); // 0 = Domingo, 1 = Segunda ... 6 = Sábado
+        const hour = spDate.getHours();
+        const minute = spDate.getMinutes();
+        const totalMinutes = hour * 60 + minute;
+
+        const openMinutes = 6 * 60; // 06:00 (360 min)
+        let closeMinutes = 21 * 60 + 45; // 21:45 (1305 min) Seg a Sáb
+
+        if (day === 0) {
+          closeMinutes = 15 * 60; // 15:00 (900 min) Domingo
+          document.getElementById('schedule-sun').classList.add('bg-brand-gold/20', 'font-bold');
+        } else {
+          document.getElementById('schedule-mon-sat').classList.add('bg-brand-gold/20', 'font-bold');
+        }
+
+        const isOpen = totalMinutes >= openMinutes && totalMinutes < closeMinutes;
+        const badge = document.getElementById('live-status-badge');
+        const heroPill = document.getElementById('hero-status-pill');
+
+        if (isOpen) {
+          const closingText = day === 0 ? 'Fecha às 15:00' : 'Fecha às 21:45';
+          badge.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800';
+          badge.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-pulse"></span><span>Aberto agora • ${closingText}</span>`;
+          heroPill.className = 'font-bold text-emerald-700';
+          heroPill.textContent = `● Aberto agora (${closingText})`;
+        } else {
+          badge.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-red-100 text-red-800';
+          badge.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-red-600"></span><span>Fechado agora • Abre às 06:00</span>`;
+          heroPill.className = 'font-bold text-red-700';
+          heroPill.textContent = '● Fechado • Abre às 06:00';
+        }
+      } catch (e) {
+        console.error('Erro ao calcular horário:', e);
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 9. UTILITÁRIOS DE NAVEGAÇÃO E CLIPBOARD
+    // ---------------------------------------------------------
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    function closeMobileMenu() {
+      document.getElementById('mobile-menu').classList.add('hidden');
+    }
+
+    function copyAddress() {
+      const address = 'R. São Bento do Sapucaí, 408 - Alto do Cardoso, Pindamonhangaba - SP, 12420-190';
+      const tempInput = document.createElement('textarea');
+      tempInput.value = address;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Endereço copiado para a área de transferência!');
+      } catch (err) {
+        showToast('Não foi possível copiar automaticamente.');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Inicialização ao carregar a página
+    window.addEventListener('DOMContentLoaded', () => {
+      renderBestsellers();
+      renderCategoryTabs();
+      renderMenuItems();
+      updateCartUI();
+      updateCakeSimulator();
+      updateOpeningStatus();
+      // Atualiza o status de funcionamento a cada 60 segundos
+      setInterval(updateOpeningStatus, 60000);
+    });
+  </script>
+</body>
+</html>
